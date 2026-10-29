@@ -38,7 +38,11 @@ try
 
     if (app.Environment.IsDevelopment())
     {
+        // API docs, development only: /openapi/v1.json (the description) and /swagger (the page).
         app.MapOpenApi();
+        app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "Yojana Mitra API v1"));
+        app.MapGet("/", () => Results.Redirect("/swagger")).ExcludeFromDescription();
+
         await app.Services.SeedDevelopmentDataAsync();
     }
     else
