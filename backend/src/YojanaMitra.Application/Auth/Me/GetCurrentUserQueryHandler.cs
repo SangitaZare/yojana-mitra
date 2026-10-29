@@ -2,6 +2,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using YojanaMitra.Application.Abstractions;
 using YojanaMitra.Application.Common.Exceptions;
+using YojanaMitra.Application.Villages;
 using YojanaMitra.Domain.Entities;
 
 namespace YojanaMitra.Application.Auth.Me;

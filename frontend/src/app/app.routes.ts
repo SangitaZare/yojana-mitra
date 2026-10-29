@@ -26,8 +26,22 @@ export const routes: Routes = [
       {
         path: 'villagers',
         canActivate: [permissionGuard],
-        data: { permissions: [P.VillagersView], titleKey: 'menu.villagers', phase: 4 },
-        loadComponent: placeholder,
+        data: { permissions: [P.VillagersView] },
+        loadComponent: () => import('./features/villagers/villager-list/villager-list').then((m) => m.VillagerListPage),
+      },
+      {
+        path: 'villagers/new',
+        canActivate: [permissionGuard],
+        data: { permissions: [P.VillagersCreate] },
+        loadComponent: () =>
+          import('./features/villagers/register-family/register-family').then((m) => m.RegisterFamilyPage),
+      },
+      {
+        path: 'villagers/:id',
+        canActivate: [permissionGuard],
+        data: { permissions: [P.VillagersView] },
+        loadComponent: () =>
+          import('./features/villagers/villager-profile/villager-profile').then((m) => m.VillagerProfilePage),
       },
       {
         path: 'eligibility',

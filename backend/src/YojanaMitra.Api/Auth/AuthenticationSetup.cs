@@ -18,6 +18,8 @@ public static class AuthenticationSetup
             .ValidateOnStart();
         services.Configure<ImportClientOptions>(configuration.GetSection(ImportClientOptions.SectionName));
         services.AddSingleton<IJwtTokenService, JwtTokenService>();
+        services.AddHttpContextAccessor();
+        services.AddScoped<ICurrentUser, CurrentUser>();
 
         // Authentication: JWT for people (default), Basic for the import machine client.
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

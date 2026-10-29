@@ -1,0 +1,95 @@
+<div class="header">
+  <h1>{{ 'villagers.title' | translate }}</h1>
+  <a mat-flat-button routerLink="/app/villagers/new" *appHasPermission="permissions.VillagersCreate">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">add</mat-icon>
+    {{ 'villagers.register' | translate }}
+  </a>
+</div>
+
+<section class="card filters">
+  <!-- Template-driven form: simple search box bound with ngModel. -->
+  <form class="search" role="search" (ngSubmit)="search()">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>{{ 'villagers.searchLabel' | translate }}</mat-label>
+      <input matInput name="search" [(ngModel)]="searchText" maxlength="100" autocomplete="off" />
+      @if (searchText) {
+        <button mat-icon-button matSuffix type="button" (click)="clearSearch()" [attr.aria-label]="'villagers.clear' | translate">
+          <mat-icon fontSet="material-symbols-outlined">close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+    <button mat-stroked-button type="submit">{{ 'villagers.searchButton' | translate }}</button>
+  </form>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="village">
+    <mat-label>{{ 'villagers.village' | translate }}</mat-label>
+    <mat-select [value]="query().villageId" (valueChange)="filterVillage($event)">
+      <mat-option [value]="null">{{ 'villagers.allVillages' | translate }}</mat-option>
+      @for (village of villages(); track village.id) {
+        <mat-option [value]="village.id">{{ language.language() === 'en' ? village.nameEn : village.nameMr }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</section>
+
+<section class="card table-card">
+  @switch (state().status) {
+    @case ('loading') {
+      <mat-progress-bar mode="indeterminate" [attr.aria-label]="'common.loading' | translate" />
+    }
+    @case ('error') {
+      <div class="message" role="alert">
+        <p>{{ 'common.loadFailed' | translate }}</p>
+        <button mat-stroked-button type="button" (click)="retry()">{{ 'common.retry' | translate }}</button>
+      </div>
+    }
+  }
+
+  @if (state(); as current) {
+    @if (current.status === 'ready') {
+      @if (current.result.items.length === 0) {
+        <p class="message">{{ 'villagers.empty' | translate }}</p>
+      } @else {
+        <div class="table-scroll">
+          <table mat-table [dataSource]="current.result.items">
+            <ng-container matColumnDef="head">
+              <th mat-header-cell *matHeaderCellDef>{{ 'villagers.columns.head' | translate }}</th>
+              <td mat-cell *matCellDef="let row">
+                <a class="name-link" [routerLink]="['/app/villagers', row.id]">
+                  {{ language.language() !== 'en' && row.headNameMr ? row.headNameMr : row.headNameEn }}
+                </a>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="village">
+              <th mat-header-cell *matHeaderCellDef>{{ 'villagers.columns.village' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ language.language() === 'en' ? row.villageNameEn : row.villageNameMr }}</td>
+            </ng-container>
+            <ng-container matColumnDef="members">
+              <th mat-header-cell *matHeaderCellDef>{{ 'villagers.columns.members' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.memberCount }}</td>
+            </ng-container>
+            <ng-container matColumnDef="patraNo">
+              <th mat-header-cell *matHeaderCellDef>{{ 'villagers.columns.patraNo' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.yojanaPatraNo }}</td>
+            </ng-container>
+            <ng-container matColumnDef="registered">
+              <th mat-header-cell *matHeaderCellDef>{{ 'villagers.columns.registered' | translate }}</th>
+              <td mat-cell *matCellDef="let row">{{ row.createdAtUtc | date: 'd MMM y' }}</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+      }
+
+      <mat-paginator
+        [length]="current.result.totalCount"
+        [pageIndex]="current.result.page - 1"
+        [pageSize]="current.result.pageSize"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="changePage($event)"
+      />
+    }
+  }
+</section>

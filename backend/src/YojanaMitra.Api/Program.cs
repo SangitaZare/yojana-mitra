@@ -25,7 +25,8 @@ try
         .Enrich.FromLogContext());
 
     builder.Services.Configure<AuthSettings>(builder.Configuration.GetSection(AuthSettings.SectionName));
-    builder.Services.AddApplication(builder.Configuration["MediatR:LicenseKey"]);
+    // One free Lucky Penny Community key covers MediatR and AutoMapper ("MediatR:LicenseKey" still works).
+    builder.Services.AddApplication(builder.Configuration["LuckyPenny:LicenseKey"] ?? builder.Configuration["MediatR:LicenseKey"]);
     builder.Services.AddInfrastructure(builder.Configuration);
     builder.Services.AddAppAuthentication(builder.Configuration);
     builder.Services.AddAppRateLimiting(builder.Configuration);

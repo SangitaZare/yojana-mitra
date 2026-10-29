@@ -22,6 +22,9 @@ namespace YojanaMitra.Infrastructure.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.HasSequence<int>("YojanaPatraNumbers")
+                .StartsAt(422L);
+
             modelBuilder.Entity("YojanaMitra.Domain.Entities.ApplicationStatusHistory", b =>
                 {
                     b.Property<int>("Id")

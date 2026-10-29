@@ -1,0 +1,163 @@
+<nav class="breadcrumb" [attr.aria-label]="'common.breadcrumb' | translate">
+  <a routerLink="/app/villagers">{{ 'villagers.title' | translate }}</a>
+  @if (head(); as h) {
+    / <span>{{ displayName(h) }}</span>
+  }
+</nav>
+
+@if (state().status === 'loading') {
+  <mat-progress-bar mode="indeterminate" [attr.aria-label]="'common.loading' | translate" />
+}
+@if (state().status === 'notFound') {
+  <section class="card message" role="alert">
+    <p>{{ 'common.notFound' | translate }}</p>
+    <a mat-stroked-button routerLink="/app/villagers">{{ 'common.back' | translate }}</a>
+  </section>
+}
+@if (state().status === 'error') {
+  <section class="card message" role="alert">
+    <p>{{ 'common.loadFailed' | translate }}</p>
+    <button mat-stroked-button type="button" (click)="retry()">{{ 'common.retry' | translate }}</button>
+  </section>
+}
+
+@if (household(); as family) {
+  @if (head(); as h) {
+    <section class="card profile-header">
+      <span class="avatar" aria-hidden="true">{{ initials(h) }}</span>
+      <div class="identity">
+        <h1>
+          {{ h.fullNameEn }}
+          @if (h.fullNameMr) {
+            <span class="name-mr" lang="mr">{{ h.fullNameMr }}</span>
+          }
+        </h1>
+        <p class="facts">
+          {{ 'profile.age' | translate: { age: (h.dateOfBirth | age) } }} ·
+          {{ 'enums.gender.' + h.gender | translate }} ·
+          {{ 'enums.maritalStatus.' + h.maritalStatus | translate }} ·
+          {{ 'profile.head' | translate }} ·
+          {{ villageName(family) }}
+        </p>
+        <div class="chips">
+          @if (h.latestConsent; as consent) {
+            <span class="chip ok">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">check</mat-icon>
+              {{ 'profile.consentRecorded' | translate: { date: (consent.givenAtUtc | date: 'd MMM y') } }}
+            </span>
+          } @else {
+            <span class="chip bad">{{ 'profile.noConsent' | translate }}</span>
+          }
+          <span class="chip neutral">{{ 'profile.patra' | translate: { no: family.yojanaPatraNo } }}</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button mat-flat-button type="button" disabled [title]="'profile.comingSoonTab' | translate: { phase: 5 }">
+          {{ 'profile.runEligibility' | translate }}
+        </button>
+        <button mat-stroked-button type="button" disabled [title]="'profile.comingSoonTab' | translate: { phase: 7 }">
+          {{ 'profile.printPatra' | translate }}
+        </button>
+        <button mat-stroked-button type="button" *appHasPermission="permissions.VillagersEdit" (click)="editHousehold(family)">
+          {{ 'profile.edit' | translate }}
+        </button>
+      </div>
+    </section>
+  }
+
+  <mat-tab-group mat-stretch-tabs="false" class="tabs" animationDuration="0ms">
+    <mat-tab [label]="'profile.tabs.overview' | translate">
+      <div class="overview">
+        @if (head(); as h) {
+          <section class="card">
+            <h2>{{ 'profile.personalDetails' | translate }}</h2>
+            <dl class="details">
+              <div><dt>{{ 'profile.aadhaar' | translate }}</dt><dd>{{ h.aadhaarLast4 | maskAadhaar }}</dd></div>
+              <div><dt>{{ 'profile.mobile' | translate }}</dt><dd>{{ h.mobileLast4 | maskMobile }}</dd></div>
+              <div><dt>{{ 'profile.dateOfBirth' | translate }}</dt><dd>{{ h.dateOfBirth | date: 'd MMM y' }}</dd></div>
+              <div><dt>{{ 'profile.occupation' | translate }}</dt><dd>{{ h.occupation || '—' }}</dd></div>
+            </dl>
+            <p class="note">{{ 'profile.aadhaarNote' | translate }}</p>
+          </section>
+        }
+
+        <section class="card">
+          <h2>{{ 'profile.householdDetails' | translate }}</h2>
+          <dl class="details">
+            <div><dt>{{ 'profile.rationCard' | translate }}</dt><dd>{{ 'enums.rationCard.' + family.rationCardType | translate }}</dd></div>
+            <div><dt>{{ 'profile.house' | translate }}</dt><dd>{{ 'enums.houseType.' + family.houseType | translate }}</dd></div>
+            <div><dt>{{ 'profile.cookingFuel' | translate }}</dt><dd>{{ 'enums.cookingFuel.' + family.cookingFuel | translate }}</dd></div>
+            <div><dt>{{ 'profile.lpg' | translate }}</dt><dd>{{ (family.hasLpgConnection ? 'profile.yes' : 'profile.no') | translate }}</dd></div>
+            <div>
+              <dt>{{ 'profile.income' | translate }}</dt>
+              <dd>{{ family.annualIncomeRupees !== null ? '₹' + family.annualIncomeRupees.toLocaleString('en-IN') : '—' }}</dd>
+            </div>
+            <div><dt>{{ 'profile.village' | translate }}</dt><dd>{{ villageName(family) }}</dd></div>
+          </dl>
+          <div class="danger" *appHasPermission="permissions.VillagersDelete">
+            <button mat-stroked-button type="button" color="warn" (click)="deleteFamily(family)">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">delete</mat-icon>
+              {{ 'profile.delete' | translate }}
+            </button>
+          </div>
+        </section>
+      </div>
+    </mat-tab>
+
+    <mat-tab [label]="'profile.tabs.family' | translate: { count: family.members.length }">
+      <section class="card">
+        <div class="card-header">
+          <h2>{{ 'profile.familyMembers' | translate }}</h2>
+          <button mat-stroked-button type="button" *appHasPermission="permissions.VillagersCreate" (click)="addMember(family)">
+            <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">person_add</mat-icon>
+            {{ 'profile.addMember' | translate }}
+          </button>
+        </div>
+        <div class="table-scroll">
+          <table mat-table [dataSource]="family.members">
+            <ng-container matColumnDef="name">
+              <th mat-header-cell *matHeaderCellDef>{{ 'profile.name' | translate }}</th>
+              <td mat-cell *matCellDef="let person"><strong>{{ displayName(person) }}</strong></td>
+            </ng-container>
+            <ng-container matColumnDef="relation">
+              <th mat-header-cell *matHeaderCellDef>{{ 'profile.relation' | translate }}</th>
+              <td mat-cell *matCellDef="let person">{{ 'enums.relation.' + person.relationToHead | translate }}</td>
+            </ng-container>
+            <ng-container matColumnDef="age">
+              <th mat-header-cell *matHeaderCellDef>{{ 'profile.ageCol' | translate }}</th>
+              <td mat-cell *matCellDef="let person">{{ person.dateOfBirth | age }}</td>
+            </ng-container>
+            <ng-container matColumnDef="occupation">
+              <th mat-header-cell *matHeaderCellDef>{{ 'profile.occupation' | translate }}</th>
+              <td mat-cell *matCellDef="let person">{{ person.occupation || '—' }}</td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ 'profile.editMember' | translate }}</span></th>
+              <td mat-cell *matCellDef="let person">
+                <button
+                  mat-icon-button
+                  type="button"
+                  *appHasPermission="permissions.VillagersEdit"
+                  (click)="editMember(family, person)"
+                  [attr.aria-label]="('profile.editMember' | translate) + ' ' + displayName(person)"
+                >
+                  <mat-icon fontSet="material-symbols-outlined">edit</mat-icon>
+                </button>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="memberColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: memberColumns"></tr>
+          </table>
+        </div>
+        <p class="note">{{ 'profile.memberTip' | translate }}</p>
+      </section>
+    </mat-tab>
+
+    <mat-tab [label]="'profile.tabs.documents' | translate">
+      <section class="card"><p class="note">{{ 'profile.comingSoonTab' | translate: { phase: 4 } }}</p></section>
+    </mat-tab>
+    <mat-tab [label]="'profile.tabs.applications' | translate">
+      <section class="card"><p class="note">{{ 'profile.comingSoonTab' | translate: { phase: 6 } }}</p></section>
+    </mat-tab>
+  </mat-tab-group>
+}

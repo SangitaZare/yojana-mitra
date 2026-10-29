@@ -44,10 +44,14 @@ dotnet user-secrets set "DevSeed:Password" "<choose a dev password>" --project s
 dotnet user-secrets set "Jwt:SigningKey" "<random string, at least 32 characters>" --project src/YojanaMitra.Api
 dotnet user-secrets set "ImportClient:Username" "scheme-import" --project src/YojanaMitra.Api
 dotnet user-secrets set "ImportClient:Password" "<random password>" --project src/YojanaMitra.Api
-dotnet user-secrets set "MediatR:LicenseKey" "<free Community key from luckypennysoftware.com>" --project src/YojanaMitra.Api
+dotnet user-secrets set "LuckyPenny:LicenseKey" "<free Community key from luckypennysoftware.com>" --project src/YojanaMitra.Api
 dotnet ef database update --project src/YojanaMitra.Infrastructure --startup-project src/YojanaMitra.Api
 ```
-Without a MediatR key the API still runs in development; it only logs a license warning.
+One Lucky Penny Community key covers MediatR and AutoMapper (the older `MediatR:LicenseKey` name
+still works). Without a key the API still runs in development; it only logs a license warning.
+
+If your API is running while you build, Windows locks `bin/Debug`. Use the Release output instead:
+`dotnet test -c Release` and `dotnet ef ... --configuration Release`.
 On its first start in Development, the API adds 4 dev users (mobiles 9000000001–04, the dev
 password above) and 4 fictional families.
 

@@ -9,13 +9,17 @@ public static class TestUsers
 {
     public const string Password = "Test-Password-1!";
 
-    public static async Task<User> CreateAsync(DatabaseFixture fixture, int roleId)
+    /// <param name="villageIds">Villages the user works in; Shivapur when none are given.</param>
+    public static async Task<User> CreateAsync(DatabaseFixture fixture, int roleId, params int[] villageIds)
     {
         await using var db = fixture.CreateContext();
         var user = new User { FullName = $"Test user (role {roleId})", Mobile = NewMobile() };
         user.PasswordHash = new PasswordHashService().Hash(user, Password);
         user.UserRoles.Add(new UserRole { RoleId = roleId });
-        user.UserVillages.Add(new UserVillage { VillageId = LocationSeed.ShivapurId });
+        foreach (var villageId in villageIds.Length > 0 ? villageIds : [LocationSeed.ShivapurId])
+        {
+            user.UserVillages.Add(new UserVillage { VillageId = villageId });
+        }
 
         db.Users.Add(user);
         await db.SaveChangesAsync();

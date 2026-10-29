@@ -16,6 +16,10 @@ public interface IApplicationDbContext
     DbSet<UserRole> UserRoles { get; }
     DbSet<UserVillage> UserVillages { get; }
     DbSet<RefreshToken> RefreshTokens { get; }
+    DbSet<Village> Villages { get; }
+    DbSet<Household> Households { get; }
+    DbSet<Person> People { get; }
+    DbSet<ConsentRecord> ConsentRecords { get; }
     DbSet<Scheme> Schemes { get; }
     DbSet<AuditLog> AuditLogs { get; }
 

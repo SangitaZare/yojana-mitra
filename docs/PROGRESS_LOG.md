@@ -206,3 +206,46 @@ One entry per working session. Newest at the bottom. This is also my daily train
 
 **Next step**
 - Phase 4: villagers and documents.
+
+---
+
+## 2026-10-29 · Phase 4 (part A): Villagers, households and the profile page
+
+**What I built**
+- API (CQRS + FluentValidation + AutoMapper 16 Community): list with search / village filter / paging, register a family (consent required, saved in the same transaction), get / update / soft-delete a family, add and edit members, record consent again, list my villages.
+- Village scope (`VillageAccess`): Sahayaks and Supervisors only see families in their villages; Admin sees all. Other villages' families answer 404 (not revealed); writing into another village is 403.
+- Privacy: the API sends only the last 4 digits of the mobile number; Aadhaar must be exactly 4 digits (validator + database constraint); audit rows contain ids only.
+- Yojana Patra numbers from a SQL Server SEQUENCE (`YM-26-00422`…), new migration `AddYojanaPatraSequence`.
+- Angular: villagers list (template-driven search, village filter, Material table, server-side paginator with translated labels), "Register a family" (consent first: fields locked until consent is ticked), profile page (prototype screen 6: header chips, Overview and Family tabs), add/edit member and edit family dialogs.
+- Shared: `maskAadhaar`, `maskMobile`, `age` pipes; `aadhaarLast4` and `dateOfBirth` validators; reusable `PersonFields` / `HouseholdFields` components (form group passed in as input).
+- Translations: 196 keys in en / mr / hi (enums, forms, profile).
+- Tests: backend 30 unit + 38 integration; Angular 51 unit. All green.
+
+**Concepts I learned**
+- AutoMapper profiles + `ProjectTo` (SQL selects only DTO columns), `ForCtorParam` for records, `AssertConfigurationIsValid`.
+- Data-level authorization (row scope) on top of permissions; 404 vs 403.
+- Data minimisation (send only what the screen needs).
+- Database sequences vs identity columns; why `NEXT VALUE FOR` cannot sit in a sub-query.
+- Paging with `Skip/Take` + total count; `switchMap` to cancel stale requests.
+- Typed reactive forms split into reusable child components; enabling/disabling form groups.
+- Lazy-loading providers to keep the initial bundle small.
+
+**Training days covered**
+- Day 2: pipes (`maskAadhaar`, `maskMobile`, `age`), `@for` / `@if`
+- Day 5: reactive forms with custom validators; template-driven search
+- Day 8: inputs to child form components
+- Day 13: filtering, sorting, paging, status codes
+- Day 18–19: CQRS, AutoMapper
+
+**Problems I hit and how I fixed them**
+- Running API locked `bin/Debug` → built, migrated and tested with `-c Release`.
+- Initial bundle jumped to 686 kB → `MatPaginatorIntl` provider moved from app.config into the lazy list page (back to 350 kB).
+- PowerShell `Start-Process` split a path containing a space → quoted it.
+
+**Interview notes**
+- Authorization has two layers: what you may do (permissions) and which rows you may touch (scope).
+- Return 404, not 403, for rows outside the user's scope, so their existence is not leaked.
+- `ProjectTo` avoids loading full entities and over-fetching.
+
+**Next step**
+- Phase 4 part B: document upload (file checks, storage outside wwwroot) and verification.

@@ -26,6 +26,12 @@ public class GlobalExceptionHandler(IProblemDetailsService problemDetailsService
                 Title = "Some values are not valid.",
             },
             AuthenticationFailedException auth => CreateAuthProblem(auth),
+            ForbiddenException forbidden => new ProblemDetails
+            {
+                Status = StatusCodes.Status403Forbidden,
+                Title = "Not allowed",
+                Detail = forbidden.Message,
+            },
             NotFoundException notFound => new ProblemDetails
             {
                 Status = StatusCodes.Status404NotFound,
