@@ -75,5 +75,186 @@
   "forbidden": {
     "title": "प्रवेश नाही",
     "text": "तुमच्या भूमिकेला हे पान उघडण्याची परवानगी नाही. गरज असल्यास पर्यवेक्षकांना विचारा."
+  },
+  "common": {
+    "save": "जतन करा",
+    "cancel": "रद्द करा",
+    "saving": "जतन होत आहे…",
+    "saved": "जतन झाले.",
+    "back": "मागे",
+    "retry": "पुन्हा प्रयत्न करा",
+    "loading": "लोड होत आहे",
+    "breadcrumb": "मार्ग",
+    "saveFailed": "जतन करता आले नाही. फॉर्म तपासून पुन्हा प्रयत्न करा.",
+    "loadFailed": "माहिती आणता आली नाही. पुन्हा प्रयत्न करा.",
+    "notFound": "हे कुटुंब सापडले नाही, किंवा ते तुमच्या गावांमध्ये नाही."
+  },
+  "errors": {
+    "required": "ही माहिती आवश्यक आहे.",
+    "aadhaar": "आधारचे फक्त शेवटचे ४ अंक लिहा.",
+    "dobFuture": "जन्मतारीख भविष्यातील असू शकत नाही.",
+    "dobTooOld": "जन्मतारीख तपासा.",
+    "min": "रक्कम उणे असू शकत नाही."
+  },
+  "paginator": {
+    "itemsPerPage": "प्रति पान",
+    "nextPage": "पुढचे पान",
+    "previousPage": "मागचे पान",
+    "firstPage": "पहिले पान",
+    "lastPage": "शेवटचे पान",
+    "range": "{{total}} पैकी {{start}} – {{end}}"
+  },
+  "villagers": {
+    "title": "ग्रामस्थ",
+    "searchLabel": "नाव किंवा योजना पत्र क्रमांकाने शोधा",
+    "searchButton": "शोधा",
+    "clear": "साफ करा",
+    "village": "गाव",
+    "allVillages": "सर्व गावे",
+    "register": "कुटुंबाची नोंदणी करा",
+    "empty": "एकही कुटुंब सापडले नाही.",
+    "columns": {
+      "head": "कुटुंबप्रमुख",
+      "village": "गाव",
+      "members": "सदस्य",
+      "patraNo": "योजना पत्र क्र.",
+      "registered": "नोंदणी दिनांक"
+    }
+  },
+  "register": {
+    "title": "कुटुंबाची नोंदणी",
+    "consentTitle": "१. आधी संमती",
+    "consentText": "कुटुंबाला सांगा की माहिती का घेतली जात आहे आणि ती कशी वापरली जाईल. त्यांनी होकार दिल्यासच माहिती जतन करा.",
+    "consentGiven": "कुटुंबातील व्यक्तीने माहिती देण्यास संमती दिली",
+    "consentMethod": "संमती कशी दिली?",
+    "householdTitle": "२. कुटुंबाची माहिती",
+    "headTitle": "३. कुटुंबप्रमुख",
+    "save": "कुटुंबाची नोंदणी करा",
+    "saved": "कुटुंबाची नोंदणी झाली. योजना पत्र क्र. {{patraNo}}",
+    "consentFirst": "माहिती भरण्यासाठी आधी संमती नोंदवा."
+  },
+  "household": {
+    "village": "गाव",
+    "rationCardType": "रेशन कार्ड",
+    "houseType": "घर",
+    "cookingFuel": "स्वयंपाकाचे इंधन",
+    "hasLpg": "कुटुंबाकडे गॅस (LPG) जोडणी आहे",
+    "annualIncome": "कुटुंबाचे वार्षिक उत्पन्न (₹, अंदाजे)"
+  },
+  "person": {
+    "fullNameEn": "पूर्ण नाव (इंग्रजी)",
+    "fullNameMr": "पूर्ण नाव (मराठी)",
+    "gender": "लिंग",
+    "dateOfBirth": "जन्मतारीख",
+    "maritalStatus": "वैवाहिक स्थिती",
+    "occupation": "व्यवसाय",
+    "aadhaarLast4": "आधार: फक्त शेवटचे ४ अंक",
+    "aadhaarHint": "संपूर्ण आधार क्रमांक कधीही लिहू नका.",
+    "mobile": "मोबाईल क्रमांक",
+    "mobileKeepHint": "सध्याचा क्रमांक {{last4}} ने संपतो. बदलायचा नसल्यास रिकामे ठेवा.",
+    "isStudent": "शिक्षण घेत आहे (विद्यार्थी)",
+    "relation": "कुटुंबप्रमुखाशी नाते"
+  },
+  "profile": {
+    "age": "{{age}} वर्षे",
+    "head": "कुटुंबप्रमुख",
+    "consentRecorded": "संमती नोंदवली · {{date}}",
+    "noConsent": "संमती नोंदवलेली नाही",
+    "patra": "योजना पत्र {{no}}",
+    "runEligibility": "पात्रता तपासणी करा",
+    "printPatra": "योजना पत्र छापा",
+    "edit": "बदला",
+    "delete": "कुटुंब हटवा",
+    "deleteConfirm": "हे कुटुंब हटवायचे? ते सगळीकडून लपवले जाईल (इतिहासासाठी जतन राहील).",
+    "tabs": {
+      "overview": "आढावा",
+      "family": "कुटुंब ({{count}})",
+      "documents": "कागदपत्रे",
+      "applications": "अर्ज"
+    },
+    "personalDetails": "वैयक्तिक माहिती",
+    "householdDetails": "कुटुंबाची माहिती",
+    "aadhaar": "आधार",
+    "mobile": "मोबाईल",
+    "dateOfBirth": "जन्मतारीख",
+    "rationCard": "रेशन कार्ड",
+    "occupation": "व्यवसाय",
+    "house": "घर",
+    "cookingFuel": "स्वयंपाकाचे इंधन",
+    "lpg": "गॅस जोडणी",
+    "income": "वार्षिक उत्पन्न",
+    "village": "गाव",
+    "aadhaarNote": "आधारचे फक्त शेवटचे ४ अंक जतन केले जातात.",
+    "familyMembers": "कुटुंबातील सदस्य",
+    "name": "नाव",
+    "relation": "नाते",
+    "ageCol": "वय",
+    "addMember": "सदस्य जोडा",
+    "editMember": "बदला",
+    "memberTip": "सूचना: प्रत्येक सदस्याची स्वतंत्र पात्रता तपासणी करता येते.",
+    "comingSoonTab": "हा भाग टप्पा {{phase}} मध्ये येईल.",
+    "yes": "होय",
+    "no": "नाही"
+  },
+  "memberDialog": {
+    "addTitle": "कुटुंबातील सदस्य जोडा",
+    "editTitle": "माहिती बदला"
+  },
+  "householdDialog": {
+    "title": "कुटुंबाची माहिती बदला"
+  },
+  "enums": {
+    "gender": {
+      "Female": "स्त्री",
+      "Male": "पुरुष",
+      "Other": "इतर"
+    },
+    "maritalStatus": {
+      "Unmarried": "अविवाहित",
+      "Married": "विवाहित",
+      "Widowed": "विधवा / विधुर",
+      "Divorced": "घटस्फोटित",
+      "Separated": "विभक्त"
+    },
+    "relation": {
+      "Self": "स्वतः (प्रमुख)",
+      "Spouse": "पती / पत्नी",
+      "Son": "मुलगा",
+      "Daughter": "मुलगी",
+      "DaughterInLaw": "सून",
+      "SonInLaw": "जावई",
+      "Grandson": "नातू",
+      "Granddaughter": "नात",
+      "Father": "वडील",
+      "Mother": "आई",
+      "Brother": "भाऊ",
+      "Sister": "बहीण",
+      "Other": "इतर"
+    },
+    "rationCard": {
+      "None": "रेशन कार्ड नाही",
+      "Orange": "केशरी",
+      "Yellow": "पिवळे (BPL)",
+      "Antyodaya": "अंत्योदय (AAY)",
+      "White": "पांढरे"
+    },
+    "houseType": {
+      "Kutcha": "कच्चे घर",
+      "Pucca": "पक्के घर"
+    },
+    "cookingFuel": {
+      "Lpg": "गॅस (LPG)",
+      "Firewood": "लाकूड (चूल)",
+      "Kerosene": "रॉकेल",
+      "DungCake": "शेणाच्या गोवऱ्या",
+      "Biogas": "बायोगॅस",
+      "Electric": "वीज",
+      "Other": "इतर"
+    },
+    "consentMethod": {
+      "Verbal": "तोंडी",
+      "Signed": "सही करून",
+      "Thumb": "अंगठा लावून"
+    }
   }
 }

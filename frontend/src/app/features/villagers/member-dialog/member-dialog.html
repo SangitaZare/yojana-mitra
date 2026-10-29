@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>{{ (isEdit ? 'memberDialog.editTitle' : 'memberDialog.addTitle') | translate }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="save()" novalidate>
+  <mat-dialog-content>
+    @if (!isEdit) {
+      <div class="consent" formGroupName="consent">
+        <mat-checkbox formControlName="given">{{ 'register.consentGiven' | translate }}</mat-checkbox>
+        <mat-radio-group formControlName="method" class="methods" [attr.aria-label]="'register.consentMethod' | translate">
+          @for (method of consentMethods; track method) {
+            <mat-radio-button [value]="method">{{ 'enums.consentMethod.' + method | translate }}</mat-radio-button>
+          }
+        </mat-radio-group>
+      </div>
+    }
+
+    @if (!isHead) {
+      <div class="row">
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'person.relation' | translate }}</mat-label>
+          <mat-select formControlName="relationToHead">
+            @for (relation of relations; track relation) {
+              <mat-option [value]="relation">{{ 'enums.relation.' + relation | translate }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+    }
+
+    <app-person-fields [form]="form.controls.person" [currentMobileLast4]="data.person?.mobileLast4 ?? null" />
+
+    @if (failed()) {
+      <p class="error" role="alert">{{ 'common.saveFailed' | translate }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button type="button" mat-dialog-close>{{ 'common.cancel' | translate }}</button>
+    <button mat-flat-button type="submit" [disabled]="saving() || (!isEdit && !form.controls.consent.controls.given.value)">
+      {{ (saving() ? 'common.saving' : 'common.save') | translate }}
+    </button>
+  </mat-dialog-actions>
+</form>

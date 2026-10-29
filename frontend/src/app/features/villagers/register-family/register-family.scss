@@ -1,0 +1,87 @@
+:host {
+  display: block;
+  max-width: 900px;
+}
+
+.breadcrumb {
+  margin-bottom: 4px;
+  color: var(--ym-muted);
+  font-size: 0.875rem;
+
+  a {
+    color: var(--ym-primary);
+  }
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 0 0 12px;
+  font-size: 1.125rem;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+.card {
+  padding: 20px 24px;
+  background: var(--ym-card);
+  border: 1px solid var(--ym-border);
+  border-radius: 16px;
+}
+
+.consent {
+  border-color: var(--ym-accent-text);
+  background: var(--ym-accent-bg);
+
+  &.given {
+    border-color: var(--ym-border);
+    background: var(--ym-primary-light);
+  }
+}
+
+.muted {
+  margin: 0 0 12px;
+  color: var(--ym-muted);
+}
+
+fieldset {
+  margin: 12px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+
+.methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.hint {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 0;
+  color: var(--ym-accent-text);
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+
+  a,
+  button {
+    min-height: 48px;
+  }
+}

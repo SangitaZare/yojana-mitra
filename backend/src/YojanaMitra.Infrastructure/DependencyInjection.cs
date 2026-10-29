@@ -27,6 +27,7 @@ public static class DependencyInjection
         services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<YojanaMitraDbContext>());
         services.AddSingleton<IRefreshTokenGenerator, RefreshTokenGenerator>();
         services.AddSingleton<IPasswordHashService, PasswordHashService>();
+        services.AddScoped<IYojanaPatraNumberGenerator, YojanaPatraNumberGenerator>();
 
         services.AddScoped<DevDataSeeder>();
 

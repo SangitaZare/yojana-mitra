@@ -1,0 +1,71 @@
+<div class="grid" [formGroup]="form()">
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'person.fullNameEn' | translate }}</mat-label>
+    <input matInput formControlName="fullNameEn" autocomplete="off" />
+    @if (form().controls.fullNameEn.hasError('required')) {
+      <mat-error>{{ 'errors.required' | translate }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'person.fullNameMr' | translate }}</mat-label>
+    <input matInput formControlName="fullNameMr" lang="mr" autocomplete="off" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'person.gender' | translate }}</mat-label>
+    <mat-select formControlName="gender">
+      @for (value of genders; track value) {
+        <mat-option [value]="value">{{ 'enums.gender.' + value | translate }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'person.dateOfBirth' | translate }}</mat-label>
+    <input matInput type="date" formControlName="dateOfBirth" />
+    @if (form().controls.dateOfBirth.hasError('required')) {
+      <mat-error>{{ 'errors.required' | translate }}</mat-error>
+    } @else if (form().controls.dateOfBirth.hasError('dateOfBirthFuture')) {
+      <mat-error>{{ 'errors.dobFuture' | translate }}</mat-error>
+    } @else if (form().controls.dateOfBirth.hasError('dateOfBirthTooOld')) {
+      <mat-error>{{ 'errors.dobTooOld' | translate }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'person.maritalStatus' | translate }}</mat-label>
+    <mat-select formControlName="maritalStatus">
+      @for (value of maritalStatuses; track value) {
+        <mat-option [value]="value">{{ 'enums.maritalStatus.' + value | translate }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'person.occupation' | translate }}</mat-label>
+    <input matInput formControlName="occupation" autocomplete="off" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'person.aadhaarLast4' | translate }}</mat-label>
+    <input matInput formControlName="aadhaarLast4" inputmode="numeric" maxlength="4" autocomplete="off" />
+    <mat-hint>{{ 'person.aadhaarHint' | translate }}</mat-hint>
+    @if (form().controls.aadhaarLast4.hasError('aadhaarLast4')) {
+      <mat-error>{{ 'errors.aadhaar' | translate }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>{{ 'person.mobile' | translate }}</mat-label>
+    <input matInput formControlName="mobile" type="tel" inputmode="numeric" maxlength="10" autocomplete="off" />
+    @if (currentMobileLast4(); as last4) {
+      <mat-hint>{{ 'person.mobileKeepHint' | translate: { last4 } }}</mat-hint>
+    }
+    @if (form().controls.mobile.hasError('mobile')) {
+      <mat-error>{{ 'login.errors.mobileInvalid' | translate }}</mat-error>
+    }
+  </mat-form-field>
+
+  <mat-checkbox formControlName="isStudent" class="full">{{ 'person.isStudent' | translate }}</mat-checkbox>
+</div>

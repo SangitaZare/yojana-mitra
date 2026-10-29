@@ -1,0 +1,45 @@
+<nav class="breadcrumb" [attr.aria-label]="'common.breadcrumb' | translate">
+  <a routerLink="/app/villagers">{{ 'villagers.title' | translate }}</a> / <span>{{ 'register.title' | translate }}</span>
+</nav>
+<h1>{{ 'register.title' | translate }}</h1>
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <section class="card consent" [class.given]="form.controls.consent.controls.given.value" formGroupName="consent">
+    <h2>{{ 'register.consentTitle' | translate }}</h2>
+    <p class="muted">{{ 'register.consentText' | translate }}</p>
+    <mat-checkbox formControlName="given">{{ 'register.consentGiven' | translate }}</mat-checkbox>
+
+    <fieldset>
+      <legend>{{ 'register.consentMethod' | translate }}</legend>
+      <mat-radio-group formControlName="method" class="methods">
+        @for (method of consentMethods; track method) {
+          <mat-radio-button [value]="method">{{ 'enums.consentMethod.' + method | translate }}</mat-radio-button>
+        }
+      </mat-radio-group>
+    </fieldset>
+  </section>
+
+  @if (!form.controls.consent.controls.given.value) {
+    <p class="hint" role="status">
+      <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">lock</mat-icon>
+      {{ 'register.consentFirst' | translate }}
+    </p>
+  }
+
+  <section class="card">
+    <h2>{{ 'register.householdTitle' | translate }}</h2>
+    <app-household-fields [form]="form.controls.household" [villages]="villages()" />
+  </section>
+
+  <section class="card">
+    <h2>{{ 'register.headTitle' | translate }}</h2>
+    <app-person-fields [form]="form.controls.head" />
+  </section>
+
+  <div class="actions">
+    <a mat-stroked-button routerLink="/app/villagers">{{ 'common.cancel' | translate }}</a>
+    <button mat-flat-button type="submit" [disabled]="saving() || !form.controls.consent.controls.given.value">
+      {{ (saving() ? 'common.saving' : 'register.save') | translate }}
+    </button>
+  </div>
+</form>

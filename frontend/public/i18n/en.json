@@ -75,5 +75,186 @@
   "forbidden": {
     "title": "No access",
     "text": "Your role does not allow this page. Ask your supervisor if you need it."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "saving": "Saving…",
+    "saved": "Saved.",
+    "back": "Back",
+    "retry": "Try again",
+    "loading": "Loading",
+    "breadcrumb": "Breadcrumb",
+    "saveFailed": "Could not save. Please check the form and try again.",
+    "loadFailed": "Could not load. Please try again.",
+    "notFound": "This family was not found, or it is not in your villages."
+  },
+  "errors": {
+    "required": "This field is required.",
+    "aadhaar": "Enter exactly the last 4 digits of Aadhaar.",
+    "dobFuture": "Date of birth cannot be in the future.",
+    "dobTooOld": "Check the date of birth.",
+    "min": "Cannot be negative."
+  },
+  "paginator": {
+    "itemsPerPage": "Per page",
+    "nextPage": "Next page",
+    "previousPage": "Previous page",
+    "firstPage": "First page",
+    "lastPage": "Last page",
+    "range": "{{start}} – {{end}} of {{total}}"
+  },
+  "villagers": {
+    "title": "Villagers",
+    "searchLabel": "Search by name or Yojana Patra no.",
+    "searchButton": "Search",
+    "clear": "Clear",
+    "village": "Village",
+    "allVillages": "All villages",
+    "register": "Register a family",
+    "empty": "No families found.",
+    "columns": {
+      "head": "Head of family",
+      "village": "Village",
+      "members": "Members",
+      "patraNo": "Yojana Patra no.",
+      "registered": "Registered"
+    }
+  },
+  "register": {
+    "title": "Register a family",
+    "consentTitle": "1. Consent first",
+    "consentText": "Explain to the family why their details are collected and how they will be used. Save only if they agree.",
+    "consentGiven": "The family member agreed to share their details",
+    "consentMethod": "How was consent given?",
+    "householdTitle": "2. Family details",
+    "headTitle": "3. Head of family",
+    "save": "Register family",
+    "saved": "Family registered. Yojana Patra no. {{patraNo}}",
+    "consentFirst": "Record consent to fill in the details."
+  },
+  "household": {
+    "village": "Village",
+    "rationCardType": "Ration card",
+    "houseType": "House",
+    "cookingFuel": "Cooking fuel",
+    "hasLpg": "The family has an LPG connection",
+    "annualIncome": "Yearly family income (₹, approx.)"
+  },
+  "person": {
+    "fullNameEn": "Full name (English)",
+    "fullNameMr": "Full name (Marathi)",
+    "gender": "Gender",
+    "dateOfBirth": "Date of birth",
+    "maritalStatus": "Marital status",
+    "occupation": "Occupation",
+    "aadhaarLast4": "Aadhaar: last 4 digits only",
+    "aadhaarHint": "Never write the full Aadhaar number.",
+    "mobile": "Mobile number",
+    "mobileKeepHint": "Current number ends with {{last4}}. Leave empty to keep it.",
+    "isStudent": "Studying (student)",
+    "relation": "Relation to head of family"
+  },
+  "profile": {
+    "age": "{{age}} yrs",
+    "head": "Head of family",
+    "consentRecorded": "Consent recorded · {{date}}",
+    "noConsent": "No consent recorded",
+    "patra": "Yojana Patra {{no}}",
+    "runEligibility": "Run eligibility check",
+    "printPatra": "Print Yojana Patra",
+    "edit": "Edit",
+    "delete": "Delete family",
+    "deleteConfirm": "Delete this family? It will be hidden everywhere (kept for history).",
+    "tabs": {
+      "overview": "Overview",
+      "family": "Family ({{count}})",
+      "documents": "Documents",
+      "applications": "Applications"
+    },
+    "personalDetails": "Personal details",
+    "householdDetails": "Family details",
+    "aadhaar": "Aadhaar",
+    "mobile": "Mobile",
+    "dateOfBirth": "Date of birth",
+    "rationCard": "Ration card",
+    "occupation": "Occupation",
+    "house": "House",
+    "cookingFuel": "Cooking fuel",
+    "lpg": "LPG connection",
+    "income": "Yearly income",
+    "village": "Village",
+    "aadhaarNote": "Only the last 4 digits of Aadhaar are stored.",
+    "familyMembers": "Family members",
+    "name": "Name",
+    "relation": "Relation",
+    "ageCol": "Age",
+    "addMember": "Add member",
+    "editMember": "Edit",
+    "memberTip": "Tip: each member can get their own eligibility check.",
+    "comingSoonTab": "This part arrives in Phase {{phase}}.",
+    "yes": "Yes",
+    "no": "No"
+  },
+  "memberDialog": {
+    "addTitle": "Add family member",
+    "editTitle": "Edit details"
+  },
+  "householdDialog": {
+    "title": "Edit family details"
+  },
+  "enums": {
+    "gender": {
+      "Female": "Female",
+      "Male": "Male",
+      "Other": "Other"
+    },
+    "maritalStatus": {
+      "Unmarried": "Unmarried",
+      "Married": "Married",
+      "Widowed": "Widowed",
+      "Divorced": "Divorced",
+      "Separated": "Separated"
+    },
+    "relation": {
+      "Self": "Self (head)",
+      "Spouse": "Spouse",
+      "Son": "Son",
+      "Daughter": "Daughter",
+      "DaughterInLaw": "Daughter-in-law",
+      "SonInLaw": "Son-in-law",
+      "Grandson": "Grandson",
+      "Granddaughter": "Granddaughter",
+      "Father": "Father",
+      "Mother": "Mother",
+      "Brother": "Brother",
+      "Sister": "Sister",
+      "Other": "Other"
+    },
+    "rationCard": {
+      "None": "No ration card",
+      "Orange": "Orange",
+      "Yellow": "Yellow (BPL)",
+      "Antyodaya": "Antyodaya (AAY)",
+      "White": "White"
+    },
+    "houseType": {
+      "Kutcha": "Kutcha house",
+      "Pucca": "Pucca house"
+    },
+    "cookingFuel": {
+      "Lpg": "LPG",
+      "Firewood": "Wood (chulha)",
+      "Kerosene": "Kerosene",
+      "DungCake": "Dung cakes",
+      "Biogas": "Biogas",
+      "Electric": "Electric",
+      "Other": "Other"
+    },
+    "consentMethod": {
+      "Verbal": "Spoken (verbal)",
+      "Signed": "Signed",
+      "Thumb": "Thumb impression"
+    }
   }
 }

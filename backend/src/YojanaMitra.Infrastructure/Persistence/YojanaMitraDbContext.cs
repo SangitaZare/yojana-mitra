@@ -72,6 +72,9 @@ public class YojanaMitraDbContext : DbContext, IApplicationDbContext
     {
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(YojanaMitraDbContext).Assembly);
 
+        // Yojana Patra numbers. Seeded sample families use 418–421, so new ones start at 422.
+        modelBuilder.HasSequence<int>(YojanaPatraNumberGenerator.SequenceName).StartsAt(422).IncrementsBy(1);
+
         // No cascade delete unless a configuration asked for it explicitly (true child rows such as
         // a scheme's rules). Otherwise deleting a user would silently delete every household they
         // created, and SQL Server rejects tables with "multiple cascade paths".
