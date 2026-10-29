@@ -1,0 +1,79 @@
+<a class="skip-link" href="#main-content">{{ 'shell.skipToContent' | translate }}</a>
+
+<mat-sidenav-container class="container">
+  <mat-sidenav #drawer class="sidebar" [mode]="isHandset() ? 'over' : 'side'" [opened]="!isHandset()">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true"><mat-icon fontSet="material-symbols-outlined">eco</mat-icon></span>
+      <span>
+        <span class="logo-name">{{ 'app.name' | translate }}</span>
+        <span class="logo-name-mr" lang="mr">{{ 'app.nameMr' | translate }}</span>
+      </span>
+    </div>
+
+    <nav [attr.aria-label]="'shell.mainMenu' | translate">
+      <ul>
+        @for (item of mainItems(); track item.key) {
+          <li>
+            <a [routerLink]="item.route" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="isHandset() && drawer.close()">
+              <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{ icon(item.key) }}</mat-icon>
+              <span>{{ 'menu.' + item.key | translate }}</span>
+            </a>
+          </li>
+        }
+      </ul>
+
+      @if (adminItems().length > 0) {
+        <p class="section-label" id="admin-section">{{ 'shell.admin' | translate }}</p>
+        <ul aria-labelledby="admin-section">
+          @for (item of adminItems(); track item.key) {
+            <li>
+              <a [routerLink]="item.route" routerLinkActive="active" ariaCurrentWhenActive="page" (click)="isHandset() && drawer.close()">
+                <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">{{ icon(item.key) }}</mat-icon>
+                <span>{{ 'menu.' + item.key | translate }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </nav>
+
+    @if (user(); as currentUser) {
+      <div class="user-card">
+        <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+        <span class="user-text">
+          <span class="user-name">{{ currentUser.fullName }}</span>
+          <span class="user-role">
+            @for (role of currentUser.roles; track role; let last = $last) {
+              {{ 'shell.roles.' + role | translate }}{{ last ? '' : ', ' }}
+            }
+            ·
+            @if (villageLabel(); as village) {
+              {{ village }}
+            } @else {
+              {{ 'shell.villageCount' | translate: { count: villageCount() } }}
+            }
+          </span>
+        </span>
+        <button mat-icon-button type="button" (click)="signOut()" [attr.aria-label]="'shell.signOut' | translate">
+          <mat-icon fontSet="material-symbols-outlined">logout</mat-icon>
+        </button>
+      </div>
+    }
+  </mat-sidenav>
+
+  <mat-sidenav-content class="main">
+    <header class="topbar">
+      @if (isHandset()) {
+        <button mat-icon-button type="button" (click)="drawer.open()" [attr.aria-label]="'shell.openMenu' | translate">
+          <mat-icon fontSet="material-symbols-outlined">menu</mat-icon>
+        </button>
+      }
+      <span class="spacer"></span>
+      <app-language-toggle />
+    </header>
+
+    <main id="main-content" class="content" tabindex="-1">
+      <router-outlet />
+    </main>
+  </mat-sidenav-content>
+</mat-sidenav-container>

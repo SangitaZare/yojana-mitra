@@ -1,0 +1,181 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(280px, 30%) 1fr;
+  min-height: 100vh;
+}
+
+.brand-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 48px 40px;
+  background: var(--ym-primary);
+  color: #fff;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ym-primary);
+}
+
+.logo-name {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.logo-name-mr {
+  display: block;
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.welcome {
+  margin: 48px 0 0;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+.points {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  mat-icon {
+    flex: none;
+    color: var(--ym-accent-bg);
+  }
+}
+
+.role-note {
+  margin-top: auto;
+  font-size: 0.875rem;
+  opacity: 0.9;
+}
+
+.form-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 24px 32px;
+}
+
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.card {
+  width: 100%;
+  max-width: 480px;
+  margin: 48px auto;
+  padding: 32px;
+  background: var(--ym-card);
+  border: 1px solid var(--ym-border);
+  border-radius: 16px;
+
+  h2 {
+    margin: 0;
+    font-size: 1.75rem;
+  }
+}
+
+.muted {
+  color: var(--ym-muted);
+}
+
+form {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.submit {
+  min-height: 48px;
+  margin-top: 16px;
+  font-size: 1rem;
+
+  mat-progress-spinner {
+    display: inline-block;
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+}
+
+.notice {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--ym-accent-bg);
+  color: var(--ym-accent-text);
+}
+
+.error {
+  margin: 8px 0 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--ym-chip-bad-bg);
+  color: var(--ym-chip-bad-text);
+}
+
+.forgot {
+  margin-top: 24px;
+}
+
+.safety {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--ym-bg);
+  color: var(--ym-muted);
+  font-size: 0.875rem;
+}
+
+// Phones: brand panel becomes a short header above the form.
+@media (max-width: 760px) {
+  .page {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    padding: 24px 16px;
+
+    .welcome,
+    .points,
+    .role-note {
+      display: none;
+    }
+  }
+
+  .form-panel {
+    padding: 16px;
+  }
+
+  .card {
+    margin: 16px auto;
+    padding: 24px 16px;
+  }
+}

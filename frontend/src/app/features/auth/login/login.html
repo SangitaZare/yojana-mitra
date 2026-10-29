@@ -1,0 +1,98 @@
+<div class="page">
+  <aside class="brand-panel">
+    <div class="logo">
+      <span class="logo-mark" aria-hidden="true"><mat-icon fontSet="material-symbols-outlined">eco</mat-icon></span>
+      <span>
+        <span class="logo-name">{{ 'app.name' | translate }}</span>
+        <span class="logo-name-mr" lang="mr">{{ 'app.nameMr' | translate }}</span>
+      </span>
+    </div>
+
+    <h1 class="welcome">{{ 'login.welcome' | translate }}</h1>
+    <ul class="points">
+      <li><mat-icon fontSet="material-symbols-outlined" aria-hidden="true">check</mat-icon>{{ 'login.points.visits' | translate }}</li>
+      <li><mat-icon fontSet="material-symbols-outlined" aria-hidden="true">check</mat-icon>{{ 'login.points.eligibility' | translate }}</li>
+      <li><mat-icon fontSet="material-symbols-outlined" aria-hidden="true">check</mat-icon>{{ 'login.points.tracking' | translate }}</li>
+    </ul>
+    <p class="role-note">{{ 'login.roleNote' | translate }}</p>
+  </aside>
+
+  <main class="form-panel">
+    <div class="top-bar">
+      <app-language-toggle />
+    </div>
+
+    <section class="card" aria-labelledby="login-title">
+      <h2 id="login-title">{{ 'login.title' | translate }}</h2>
+      <p class="muted">{{ 'login.subtitle' | translate }}</p>
+
+      @if (notice(); as noticeKey) {
+        <p class="notice" role="status">{{ noticeKey | translate }}</p>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'login.mobile' | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="mobile"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="username"
+            maxlength="10"
+            [placeholder]="'login.mobilePlaceholder' | translate"
+          />
+          @if (form.controls.mobile.hasError('required')) {
+            <mat-error>{{ 'login.errors.mobileRequired' | translate }}</mat-error>
+          } @else if (form.controls.mobile.hasError('mobile')) {
+            <mat-error>{{ 'login.errors.mobileInvalid' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>{{ 'login.password' | translate }}</mat-label>
+          <input
+            matInput
+            formControlName="password"
+            [type]="passwordHidden() ? 'password' : 'text'"
+            autocomplete="current-password"
+          />
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            (click)="passwordHidden.set(!passwordHidden())"
+            [attr.aria-label]="(passwordHidden() ? 'login.showPassword' : 'login.hidePassword') | translate"
+            [attr.aria-pressed]="!passwordHidden()"
+          >
+            <mat-icon fontSet="material-symbols-outlined">{{ passwordHidden() ? 'visibility' : 'visibility_off' }}</mat-icon>
+          </button>
+          @if (form.controls.password.hasError('required')) {
+            <mat-error>{{ 'login.errors.passwordRequired' | translate }}</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-checkbox formControlName="sharedDevice">{{ 'login.sharedDevice' | translate }}</mat-checkbox>
+
+        @if (error(); as err) {
+          <p class="error" role="alert">{{ err.key | translate: err.params }}</p>
+        }
+
+        <button mat-flat-button type="submit" class="submit" [disabled]="submitting()">
+          @if (submitting()) {
+            <mat-progress-spinner mode="indeterminate" diameter="20" aria-hidden="true" />
+            {{ 'login.signingIn' | translate }}
+          } @else {
+            {{ 'login.submit' | translate }}
+          }
+        </button>
+      </form>
+
+      <p class="muted forgot">{{ 'login.forgot' | translate }}</p>
+      <p class="safety">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">info</mat-icon>
+        {{ 'login.safetyNote' | translate }}
+      </p>
+    </section>
+  </main>
+</div>
