@@ -1,0 +1,36 @@
+/* Design tokens from the approved prototype (see CLAUDE.md, "Design tokens"). */
+:root {
+  --ym-primary: #1f5c47;
+  --ym-primary-hover: #163f31;
+  --ym-primary-light: #e3efe8;
+  --ym-bg: #f4f6f3;
+  --ym-card: #ffffff;
+  --ym-border: #dde3dd;
+  --ym-text: #18231e;
+  --ym-muted: #56625b;
+  --ym-accent-bg: #fbefd9;
+  --ym-accent-text: #7a4e0e;
+  --ym-chip-ok-bg: #e3f1e7;
+  --ym-chip-ok-text: #1e6b3c;
+  --ym-chip-progress-bg: #e4ecf7;
+  --ym-chip-progress-text: #24508a;
+  --ym-chip-bad-bg: #f8e4e1;
+  --ym-chip-bad-text: #9b2f23;
+  --ym-chip-neutral-bg: #eef0ee;
+  --ym-chip-neutral-text: #4f5853;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Mukta', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  background: var(--ym-bg);
+  color: var(--ym-text);
+}
