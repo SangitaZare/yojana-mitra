@@ -36,12 +36,30 @@ yojana-mitra/
 
 ## Run it
 
-**Backend** (from `backend/`):
+**Backend: first-time setup** (from `backend/`):
+```powershell
+dotnet tool restore                          # installs dotnet-ef (local tool)
+dotnet user-secrets set "ConnectionStrings:YojanaMitra" "Server=.\SQLEXPRESS;Database=YojanaMitra;Trusted_Connection=True;TrustServerCertificate=True" --project src/YojanaMitra.Api
+dotnet user-secrets set "DevSeed:Password" "<choose a dev password>" --project src/YojanaMitra.Api
+dotnet ef database update --project src/YojanaMitra.Infrastructure --startup-project src/YojanaMitra.Api
+```
+On its first start in Development, the API adds 4 dev users (mobiles 9000000001–04, the dev
+password above) and 4 fictional families.
+
+**Backend: every day** (from `backend/`):
 ```powershell
 dotnet build
-dotnet test
+dotnet test                                  # integration tests use LocalDB: (localdb)\MSSQLLocalDB
 dotnet run --project src/YojanaMitra.Api     # http://localhost:5186, health: /health
+dotnet ef migrations add <Name> --project src/YojanaMitra.Infrastructure --startup-project src/YojanaMitra.Api --output-dir Persistence/Migrations
 ```
+
+**Look at the data:**
+```powershell
+sqlcmd -S ".\SQLEXPRESS" -E -C -d YojanaMitra -Q "SELECT Code, IsActive FROM Schemes"
+```
+(`-C` trusts the local server's self-signed certificate.) Or use the VS Code "SQL Server (mssql)"
+extension and connect to `.\SQLEXPRESS` with Windows authentication.
 
 **Frontend** (from `frontend/`):
 ```powershell

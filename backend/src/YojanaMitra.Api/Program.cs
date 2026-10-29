@@ -1,5 +1,6 @@
 using Serilog;
 using YojanaMitra.Api;
+using YojanaMitra.Infrastructure;
 
 // Bootstrap logger: catches errors that happen before the host is fully built.
 Log.Logger = new LoggerConfiguration()
@@ -16,6 +17,7 @@ try
         .ReadFrom.Services(services)
         .Enrich.FromLogContext());
 
+    builder.Services.AddInfrastructure(builder.Configuration);
     builder.Services.AddControllers();
     builder.Services.AddOpenApi();
     builder.Services.AddHealthChecks();
@@ -37,6 +39,7 @@ try
     if (app.Environment.IsDevelopment())
     {
         app.MapOpenApi();
+        await app.Services.SeedDevelopmentDataAsync();
     }
     else
     {
