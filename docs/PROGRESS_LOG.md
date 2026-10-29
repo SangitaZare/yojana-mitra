@@ -105,3 +105,54 @@ One entry per working session. Newest at the bottom. This is also my daily train
 
 **Next step**
 - Phase 2: auth endpoints will be the first ones listed in Swagger.
+
+---
+
+## 2026-10-29 · Phase 2: Authentication and permissions API
+
+**What I built**
+- CQRS with MediatR 14 (Community license): `LoginCommand`, `RefreshTokenCommand`, `LogoutCommand`, `GetCurrentUserQuery`, `GetPermissionsQuery`, `ImportSchemesCommand`, each with its own handler.
+- FluentValidation + a MediatR pipeline behavior that validates every request before its handler (400 ProblemDetails).
+- JWT access tokens (15 min, HS256, permissions as claims) and refresh tokens (64 random bytes, only SHA-256 hash stored, 7 days, httpOnly + Secure + SameSite=Strict cookie, rotated on every use, reuse detection revokes all sessions, revoked on logout).
+- Lockout: 5 wrong passwords → 15 minutes. Same answer and timing for unknown mobile numbers (dummy hash).
+- Permission-based authorization: `[HasPermission(...)]` + a dynamic policy provider; fallback policy makes every endpoint require sign-in unless `[AllowAnonymous]`.
+- `GET /api/auth/me`: user, roles, villages, permissions and the menu (built purely from permissions).
+- Basic auth (fixed-time compare) only for `POST /api/import/schemes`; imports never activate a scheme or touch a verified one.
+- Global exception handler → ProblemDetails (400/401/404/409/500); built-in rate limiter (429 + Retry-After).
+- Audit log for sign-in, failure, lockout, logout and token reuse (user id only, no personal data).
+- Swagger: endpoints listed, Authorize button (Bearer + Basic).
+- Tests: 27 integration (login, wrong password, unknown mobile, lockout, 401/403, tampered token, refresh once + reuse, logout, Basic auth, import rules, 429) and 16 unit (menu per role, validators). All green.
+
+**Concepts I learned**
+- Authentication (who are you, 401) vs authorization (what may you do, 403).
+- Access token vs refresh token; rotation and reuse detection; why refresh tokens go in httpOnly cookies.
+- CQRS with MediatR, pipeline behaviors, FluentValidation.
+- Policy-based authorization, custom policy providers, fallback policies.
+- Middleware order: exception handler → logging → CORS → authentication → authorization → rate limiter → endpoints.
+- Options pattern with validation (`ValidateOnStart`) and why to configure JWT lazily.
+- Rate limiting (fixed window per IP), ProblemDetails (RFC 9457).
+
+**Training days covered**
+- Day 9 (API side): JWT, role/permission-based access
+- Day 16: Basic auth, JWT, refresh tokens, roles
+- Day 17: middleware order, CORS with credentials, exception middleware
+- Day 18: CQRS with MediatR
+- Day 22 (part): rate limiting
+- Day 26–28 (start): auth project, permissions, role-based menu
+
+**Problems I hit and how I fixed them**
+- PowerShell 5.1 has no `RandomNumberGenerator.GetBytes(n)` → used `RandomNumberGenerator.Create().GetBytes(buffer)`.
+- Test could not read enums sent as text → test JSON options with `JsonStringEnumConverter`.
+- EF warned about loading two collections in one query → split `/me` into small queries.
+
+**Interview notes**
+- Never say "user not found" on login: same message and same timing for every failure.
+- Store refresh tokens hashed; rotate them; detect reuse.
+- Permissions in the JWT = no DB call per request, but changes apply only at next refresh.
+- `[ApiController]` + nullable reference types → automatic 400 for missing required fields.
+
+**Open items**
+- Register the free MediatR Community key and set `MediatR:LicenseKey` in user-secrets.
+
+**Next step**
+- Phase 3: Angular shell (login page, interceptor with refresh, guards, `*appHasPermission`, menu from `/api/auth/me`, en/mr/hi).

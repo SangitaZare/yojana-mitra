@@ -41,8 +41,13 @@ yojana-mitra/
 dotnet tool restore                          # installs dotnet-ef (local tool)
 dotnet user-secrets set "ConnectionStrings:YojanaMitra" "Server=.\SQLEXPRESS;Database=YojanaMitra;Trusted_Connection=True;TrustServerCertificate=True" --project src/YojanaMitra.Api
 dotnet user-secrets set "DevSeed:Password" "<choose a dev password>" --project src/YojanaMitra.Api
+dotnet user-secrets set "Jwt:SigningKey" "<random string, at least 32 characters>" --project src/YojanaMitra.Api
+dotnet user-secrets set "ImportClient:Username" "scheme-import" --project src/YojanaMitra.Api
+dotnet user-secrets set "ImportClient:Password" "<random password>" --project src/YojanaMitra.Api
+dotnet user-secrets set "MediatR:LicenseKey" "<free Community key from luckypennysoftware.com>" --project src/YojanaMitra.Api
 dotnet ef database update --project src/YojanaMitra.Infrastructure --startup-project src/YojanaMitra.Api
 ```
+Without a MediatR key the API still runs in development; it only logs a license warning.
 On its first start in Development, the API adds 4 dev users (mobiles 9000000001–04, the dev
 password above) and 4 fictional families.
 
@@ -53,6 +58,17 @@ dotnet test                                  # integration tests use LocalDB: (l
 dotnet run --project src/YojanaMitra.Api     # http://localhost:5186, health: /health
 dotnet ef migrations add <Name> --project src/YojanaMitra.Infrastructure --startup-project src/YojanaMitra.Api --output-dir Persistence/Migrations
 ```
+
+**Try the API in Swagger** (Development): open http://localhost:5186/swagger →
+`POST /api/auth/login` with `{ "mobile": "9000000003", "password": "<dev password>" }` →
+copy `accessToken` → **Authorize** → paste → try `GET /api/auth/me`.
+
+| Rule | Value (appsettings.json) |
+|---|---|
+| Access token lifetime | 15 minutes (`Jwt:AccessTokenMinutes`) |
+| Refresh token | 7 days, httpOnly cookie `ym_refresh`, rotated on every use |
+| Lockout | 5 wrong passwords → locked 15 minutes (`Auth`) |
+| Rate limit | 10 requests / minute / IP on login, refresh, import (`RateLimiting`) |
 
 **Look at the data:**
 ```powershell

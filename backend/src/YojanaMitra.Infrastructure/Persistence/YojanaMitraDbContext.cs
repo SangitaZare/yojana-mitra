@@ -2,11 +2,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.EntityFrameworkCore.Metadata;
+using YojanaMitra.Application.Abstractions;
 using YojanaMitra.Domain.Entities;
 
 namespace YojanaMitra.Infrastructure.Persistence;
 
-public class YojanaMitraDbContext : DbContext
+public class YojanaMitraDbContext : DbContext, IApplicationDbContext
 {
     public YojanaMitraDbContext(DbContextOptions<YojanaMitraDbContext> options) : base(options)
     {
