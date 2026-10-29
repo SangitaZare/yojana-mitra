@@ -91,3 +91,17 @@ One entry per working session. Newest at the bottom. This is also my daily train
 
 **Next step**
 - Phase 2: authentication and permissions API (JWT, refresh tokens, lockout, policies).
+
+---
+
+## 2026-10-29 · Small step: Swagger UI for API docs
+
+**What I built**
+- Added `Swashbuckle.AspNetCore.SwaggerUI` (MIT), development only. It shows the OpenAPI document that .NET 10 already generates (`/openapi/v1.json`) at `/swagger`; `/` redirects there in Development.
+
+**Concepts I learned**
+- OpenAPI (the JSON description of an API) vs Swagger UI (a page that renders it).
+- API docs are a development tool; they are not exposed in production.
+
+**Next step**
+- Phase 2: auth endpoints will be the first ones listed in Swagger.
