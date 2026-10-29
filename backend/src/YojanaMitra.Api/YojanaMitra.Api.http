@@ -1,0 +1,5 @@
+@YojanaMitra.Api_HostAddress = http://localhost:5186
+
+GET {{YojanaMitra.Api_HostAddress}}/health
+
+###

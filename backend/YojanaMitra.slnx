@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/YojanaMitra.Api/YojanaMitra.Api.csproj" />
+    <Project Path="src/YojanaMitra.Application/YojanaMitra.Application.csproj" />
+    <Project Path="src/YojanaMitra.Domain/YojanaMitra.Domain.csproj" />
+    <Project Path="src/YojanaMitra.Infrastructure/YojanaMitra.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/YojanaMitra.IntegrationTests/YojanaMitra.IntegrationTests.csproj" />
+    <Project Path="tests/YojanaMitra.UnitTests/YojanaMitra.UnitTests.csproj" />
+  </Folder>
+</Solution>
