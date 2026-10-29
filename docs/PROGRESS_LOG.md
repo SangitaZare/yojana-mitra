@@ -42,3 +42,52 @@ One entry per working session. Newest at the bottom. This is also my daily train
 
 **Next step**
 - Phase 1: data model (Domain entities, EF Core configurations, first migration, seed data).
+
+---
+
+## 2026-10-29 · Phase 1: Data model, EF Core migrations, seed data
+
+**What I built**
+- Domain: 27 entities in 4 areas (identity, locations, families, schemes/rules, checks/documents/applications), 17 enums, permission codes. Domain still depends on nothing.
+- Infrastructure: `YojanaMitraDbContext`, one `IEntityTypeConfiguration` per entity, enums stored as text, indexes from the brief, unique keys (Patra no., application no., mobile, codes).
+- Database rules: Aadhaar check constraint (exactly 4 digits), one head per household (filtered unique index), `rowversion` on applications, cascade delete only for 12 true child tables (27 others Restrict).
+- `AuditableEntityInterceptor`: sets CreatedAtUtc/UpdatedAtUtc and turns deletes of households/people into soft deletes; query filters hide deleted rows (and members of deleted households).
+- Added `HouseholdFact` + `FactScope` so family-level answers (income tax, pension) are asked once.
+- Reference seed in the `InitialCreate` migration: 3 roles + permission matrix, pilot villages, 5 document types, 8 schemes (only PM-KISAN active/verified), 8 PM-KISAN questions, 2 include + 6 exclude rules.
+- Dev-only seeder: 4 users (password from user-secrets, hashed with `PasswordHasher<T>`) and 4 fictional families incl. Laxmibai Shinde with her PM-KISAN answers and consent records.
+- Connection string + dev password in user-secrets.
+- Tests: 10 integration tests against LocalDB (no pending model changes, seed checks, Aadhaar constraint, one head, soft delete) + 2 architecture tests. All green.
+
+**Concepts I learned**
+- Entities vs configurations (Fluent API), one-to-many vs many-to-many with link tables, composite keys.
+- Migrations and `HasData` seeding (must be deterministic: fixed Ids and dates).
+- Delete behaviours: Cascade vs Restrict, SQL Server "multiple cascade paths".
+- SaveChanges interceptors, global query filters, `IgnoreQueryFilters()`, `CascadeTiming.OnSaveChanges`.
+- `rowversion` for optimistic concurrency (used in Phase 6).
+- Transitive package vulnerabilities and pinning a patched version.
+
+**Training days covered**
+- Day 14: EF Core, migrations, relationships
+- Day 25 (part): indexes, check constraints
+- Day 23 (part): secrets in user-secrets, not appsettings
+- Day 30 (part): integration tests against a real database
+
+**Problems I hit and how I fixed them**
+- Class name `Application` clashes with the `YojanaMitra.Application` namespace → renamed to `SchemeApplication` (table still `Applications`).
+- Removing EF's cascade convention had no effect (all 34 FKs were cascade) → set Restrict for every FK not explicitly configured; caught by reviewing the migration before applying it.
+- Soft-deleting a household with loaded members threw → `CascadeTiming.OnSaveChanges` + Person query filter also checks the household. Caught by a test.
+- `System.Security.Cryptography.Pkcs` 9.0.11 (via SqlClient) had a known vulnerability → pinned 10.0.14.
+- New `sqlcmd` refused SQL Express's self-signed certificate → use `-C`.
+
+**Interview notes**
+- Always read a generated migration before running it on a database.
+- Global query filters implement soft delete and multi-tenancy; `IgnoreQueryFilters()` bypasses them.
+- Interceptors keep cross-cutting rules (timestamps, soft delete) out of every handler.
+- Store enums as strings for readability and safety when enum order changes.
+
+**Open items**
+- Confirm the PM-KISAN SourceUrl and Group D wording against the official guidelines (seeded as verified on 29 Oct 2026).
+- Review the Marathi and Hindi texts of questions, reasons and document types.
+
+**Next step**
+- Phase 2: authentication and permissions API (JWT, refresh tokens, lockout, policies).
