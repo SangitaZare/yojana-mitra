@@ -2,6 +2,8 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using YojanaMitra.Application.Abstractions;
+using YojanaMitra.Infrastructure.Auth;
 using YojanaMitra.Infrastructure.Persistence;
 using YojanaMitra.Infrastructure.Persistence.Interceptors;
 using YojanaMitra.Infrastructure.Persistence.Seed;
@@ -21,6 +23,10 @@ public static class DependencyInjection
         services.AddDbContext<YojanaMitraDbContext>((sp, options) => options
             .UseSqlServer(configuration.GetConnectionString(ConnectionStringName))
             .AddInterceptors(sp.GetRequiredService<AuditableEntityInterceptor>()));
+
+        services.AddScoped<IApplicationDbContext>(sp => sp.GetRequiredService<YojanaMitraDbContext>());
+        services.AddSingleton<IRefreshTokenGenerator, RefreshTokenGenerator>();
+        services.AddSingleton<IPasswordHashService, PasswordHashService>();
 
         services.AddScoped<DevDataSeeder>();
 
