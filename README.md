@@ -77,12 +77,16 @@ sqlcmd -S ".\SQLEXPRESS" -E -C -d YojanaMitra -Q "SELECT Code, IsActive FROM Sch
 (`-C` trusts the local server's self-signed certificate.) Or use the VS Code "SQL Server (mssql)"
 extension and connect to `.\SQLEXPRESS` with Windows authentication.
 
-**Frontend** (from `frontend/`):
+**Frontend** (from `frontend/`; start the API first):
 ```powershell
 npm install
 npm start                                    # http://localhost:4200
 npm test -- --watch=false
 ```
+In development the Angular dev server forwards `/api` and `/health` to the API on port 5186
+(`proxy.conf.json`), so the browser sees one origin and the refresh-token cookie works.
+Sign in with a dev user (mobile 9000000001 Admin, …02 Supervisor, …03 / …04 Sahayak) and the
+dev password. Translations live in `frontend/public/i18n/` (`en.json`, `mr.json`, `hi.json`).
 
 **Local services** (from the repo root, Docker Desktop must be running):
 ```powershell

@@ -1,0 +1,79 @@
+{
+  "app": {
+    "name": "Yojana Mitra",
+    "nameMr": "योजना मित्र"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "login": {
+    "welcome": "Welcome back, Sahayak.",
+    "points": {
+      "visits": "See today's family visits and follow-ups",
+      "eligibility": "Run eligibility checks in Marathi, Hindi or English",
+      "tracking": "Track every application with live updates"
+    },
+    "roleNote": "Your menu and permissions depend on your role: Sahayak, Supervisor or Admin.",
+    "title": "Sign in",
+    "subtitle": "Use the account your supervisor created for you.",
+    "mobile": "Mobile number",
+    "mobilePlaceholder": "10-digit mobile number",
+    "password": "Password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "sharedDevice": "This is a shared device (sign me out after 15 minutes)",
+    "submit": "Sign in",
+    "signingIn": "Signing in…",
+    "forgot": "Forgot password? Ask your supervisor to reset it.",
+    "safetyNote": "For safety, after 5 wrong attempts sign-in pauses for 15 minutes.",
+    "signedOutIdle": "You were signed out after 15 minutes without activity.",
+    "sessionExpired": "Your session ended. Please sign in again.",
+    "errors": {
+      "mobileRequired": "Enter your mobile number.",
+      "mobileInvalid": "Enter a 10-digit mobile number starting with 6, 7, 8 or 9.",
+      "passwordRequired": "Enter your password.",
+      "invalidCredentials": "Mobile number or password is wrong.",
+      "locked": "Too many wrong passwords. Try again after {{time}}, or ask your supervisor to unlock your account.",
+      "tooManyRequests": "Too many attempts. Please wait a minute and try again.",
+      "network": "Cannot reach the server. Check your internet connection.",
+      "unknown": "Something went wrong. Please try again."
+    }
+  },
+  "menu": {
+    "dashboard": "Dashboard",
+    "villagers": "Villagers",
+    "eligibility": "Eligibility check",
+    "applications": "Applications",
+    "verification": "Verification queue",
+    "reports": "Reports",
+    "my-reports": "My reports",
+    "admin-schemes": "Schemes & rules",
+    "admin-users": "Users & roles"
+  },
+  "shell": {
+    "mainMenu": "Main menu",
+    "openMenu": "Open menu",
+    "signOut": "Sign out",
+    "roles": {
+      "Admin": "Admin",
+      "Supervisor": "Supervisor",
+      "Sahayak": "Sahayak"
+    },
+    "admin": "Admin",
+    "villageCount": "{{count}} villages",
+    "skipToContent": "Skip to main content"
+  },
+  "dashboard": {
+    "greeting": "Namaskar, {{name}}",
+    "intro": "Your sidebar shows only the pages your role allows. The dashboard with follow-ups and live updates arrives in Phase 6."
+  },
+  "placeholder": {
+    "comingSoon": "This page is being built.",
+    "phase": "It arrives in Phase {{phase}}.",
+    "backToDashboard": "Back to dashboard"
+  },
+  "forbidden": {
+    "title": "No access",
+    "text": "Your role does not allow this page. Ask your supervisor if you need it."
+  }
+}

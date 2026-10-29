@@ -1,0 +1,39 @@
+.toggle {
+  display: inline-flex;
+  border: 1px solid var(--ym-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--ym-card);
+}
+
+button {
+  min-width: 52px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-left: 1px solid var(--ym-border);
+  background: transparent;
+  color: var(--ym-text);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+
+  &:first-child {
+    border-left: 0;
+  }
+
+  &:hover {
+    background: var(--ym-primary-light);
+  }
+
+  &.active {
+    background: var(--ym-primary);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--ym-focus);
+    outline-offset: -3px;
+  }
+}

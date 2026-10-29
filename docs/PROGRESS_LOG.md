@@ -156,3 +156,53 @@ One entry per working session. Newest at the bottom. This is also my daily train
 
 **Next step**
 - Phase 3: Angular shell (login page, interceptor with refresh, guards, `*appHasPermission`, menu from `/api/auth/me`, en/mr/hi).
+
+---
+
+## 2026-10-29 · Phase 3: Angular shell (login, menu, guards, translations)
+
+**What I built**
+- Angular Material 22 + ngx-translate 18; dev proxy (`proxy.conf.json`) so Angular and API share one origin.
+- `AuthService` with signals: access token only in memory; current user, permissions and menu from `/api/auth/me`; single shared refresh call; silent session restore on page reload (refresh cookie); logout.
+- `authInterceptor`: adds the bearer token; on 401 refreshes once and retries; if that fails, signs out. Cookie endpoints and non-API files are left alone.
+- Guards: `authGuard` (with safe returnUrl), `guestGuard`, `permissionGuard` (route data `permissions`, any-of) → no-access page.
+- `*appHasPermission` structural directive (signals + effect).
+- Login page (prototype screen 2): typed reactive form, custom mobile validator, messages for wrong password / lockout time / 429 / network, "shared device" option (sign out after 15 minutes idle).
+- Shell: Material sidenav from the `/me` menu (admin items grouped), user card with role and village, sign out, language toggle, skip link; drawer on phones.
+- Translations: en / mr / hi (55 keys each), Marathi by default, choice remembered; Material 3 theme mapped to the design tokens, Mukta font, visible focus, 44px targets.
+- Placeholder pages for later phases so every menu link and guard can be tried.
+- 30 unit tests (Vitest): interceptor, guards, directive, AuthService, mobile validator.
+
+**Concepts I learned**
+- Signals (`signal`, `computed`, `effect`, `toSignal`) with OnPush.
+- Functional interceptors and guards; `provideAppInitializer`; `withComponentInputBinding`.
+- Structural directives with `TemplateRef` + `ViewContainerRef`.
+- Typed reactive forms and custom validators.
+- Why the access token stays in memory and the refresh token in an httpOnly cookie; refresh queueing.
+- Dev-server proxy vs CORS; open-redirect protection.
+- `HttpTestingController` and `TestBed.runInInjectionContext` for testing.
+
+**Training days covered**
+- Day 1: components, binding, custom structural directive
+- Day 3: services, DI, HttpClient
+- Day 4: routing, lazy loading, guards
+- Day 5: reactive forms, custom validator
+- Day 7: OnPush, Material, responsive, accessibility
+- Day 9: JWT, interceptors, permission-based menu
+- Day 10: Angular unit testing
+- Day 11 (part): translation (en / mr / hi)
+
+**Problems I hit and how I fixed them**
+- Windows PowerShell 5.1 showed Marathi as garbled text and dropped a hand-written Cookie header → checked with raw UTF-8 bytes and `curl.exe`; the app itself was fine.
+
+**Interview notes**
+- Never keep JWTs in localStorage; memory + httpOnly refresh cookie.
+- Refresh token rotation means parallel 401s must share ONE refresh call.
+- Hiding a button (`*appHasPermission`) is UX, not security; the API checks permissions on every request.
+
+**Open items**
+- Review the Marathi and Hindi texts in `frontend/public/i18n/`.
+- Register the MediatR Community key (from Phase 2).
+
+**Next step**
+- Phase 4: villagers and documents.
