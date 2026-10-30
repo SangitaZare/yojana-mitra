@@ -4,6 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using YojanaMitra.Application.Abstractions;
 using YojanaMitra.Infrastructure.Auth;
+using YojanaMitra.Infrastructure.Files;
 using YojanaMitra.Infrastructure.Persistence;
 using YojanaMitra.Infrastructure.Persistence.Interceptors;
 using YojanaMitra.Infrastructure.Persistence.Seed;
@@ -28,6 +29,9 @@ public static class DependencyInjection
         services.AddSingleton<IRefreshTokenGenerator, RefreshTokenGenerator>();
         services.AddSingleton<IPasswordHashService, PasswordHashService>();
         services.AddScoped<IYojanaPatraNumberGenerator, YojanaPatraNumberGenerator>();
+
+        services.Configure<FileStorageOptions>(configuration.GetSection(FileStorageOptions.SectionName));
+        services.AddSingleton<IFileStorage, LocalFileStorage>();
 
         services.AddScoped<DevDataSeeder>();
 

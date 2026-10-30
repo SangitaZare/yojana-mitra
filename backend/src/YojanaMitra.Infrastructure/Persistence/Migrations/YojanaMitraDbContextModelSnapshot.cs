@@ -992,6 +992,10 @@ namespace YojanaMitra.Infrastructure.Persistence.Migrations
                     b.Property<int>("PersonId")
                         .HasColumnType("int");
 
+                    b.Property<string>("RejectionReason")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<long>("SizeBytes")
                         .HasColumnType("bigint");
 
@@ -1027,6 +1031,8 @@ namespace YojanaMitra.Infrastructure.Persistence.Migrations
                     b.HasIndex("UploadedByUserId");
 
                     b.HasIndex("VerifiedByUserId");
+
+                    b.HasIndex("Status", "CreatedAtUtc");
 
                     b.ToTable("PersonDocuments");
                 });

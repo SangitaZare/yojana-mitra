@@ -500,3 +500,6 @@ logs/
 
 # Docker compose secrets
 deploy/.env
+
+# Uploaded documents (dev): never commit people's files
+App_Data/

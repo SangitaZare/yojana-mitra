@@ -249,3 +249,53 @@ One entry per working session. Newest at the bottom. This is also my daily train
 
 **Next step**
 - Phase 4 part B: document upload (file checks, storage outside wwwroot) and verification.
+
+---
+
+## 2026-10-30 · Small step: Playwright e2e tests + separate refresh rate limit
+
+**What I built**
+- Playwright end-to-end story for Phase 4A (`frontend/e2e/`), `npm run e2e` / `npm run e2e:watch`.
+- Fix found by the e2e tests: `/api/auth/refresh` shared the 10/min/IP login limit; every page load calls it, so users got 429 and were signed out. Refresh now has its own policy (60/min).
+
+**Interview notes**
+- Rate limits protect against guessing; an endpoint that needs a 64-byte random token cannot be guessed, so it can have a looser limit.
+- Users behind one mobile network (NAT) share an IP address: per-IP limits must leave room for that.
+
+---
+
+## 2026-10-30 · Phase 4 (part B): Document upload and verification
+
+**What I built**
+- `IFileStorage` (Application) + `LocalFileStorage` (Infrastructure): files saved outside wwwroot in `App_Data/documents` (git-ignored) as `yyyy/MM/{random}.ext`; the name never comes from the user; keys are checked against a pattern (no `../` path tricks).
+- File checks: type decided from the file's first bytes (PDF, JPG, PNG), never from the name or the browser's Content-Type; max 5 MB (validator) and a 6 MB request limit (`[RequestSizeLimit]`).
+- Endpoints: document types, a family's documents, upload (multipart), view file (no-store, nosniff, every view audited), delete (not once verified), verification queue (oldest first, village scope), verify, reject (reason required).
+- Four-eyes rule: nobody verifies their own upload (403). Reviewing twice → 409 (new `ConflictException`).
+- Migration `AddDocumentRejectionReason`: `RejectionReason` column + index on (Status, CreatedAtUtc) for the queue.
+- Angular: Documents tab on the profile (upload dialog with "how to get it" tips, in-app viewer, delete), Verification queue page (view, verify, reject with reason), en / mr / hi.
+- Tests: backend 45 unit + 47 integration; Angular 59 unit; Playwright documents story (Sunita uploads, Anil reviews, Sunita sees the result). All green.
+
+**Concepts I learned**
+- multipart/form-data uploads, `IFormFile`, `FormData` in Angular.
+- File signatures ("magic numbers") vs trusting file extensions.
+- Blob responses + `URL.createObjectURL` to show a protected file; `DomSanitizer` for a URL we created ourselves.
+- Order of side effects: delete the database row first, then the file.
+- 403 vs 404 vs 409.
+
+**Training days covered**
+- Day 3: HttpClient with `responseType: 'blob'`, `shareReplay` caching
+- Day 13: file upload endpoints, status codes
+- Day 17: request size limits
+- Day 23: secure file handling, audit of sensitive reads
+
+**Problems I hit and how I fixed them**
+- A pop-up opened after a network call is blocked by browsers → show documents in an in-app dialog instead of a new tab.
+- `display: flex` on a table cell breaks the table → wrap the buttons in a div.
+
+**Interview notes**
+- Never trust the client's file name or Content-Type; check the content.
+- Store uploads outside the web root and serve them through an endpoint that checks permissions.
+- Four-eyes principle: the maker cannot be the checker.
+
+**Next step**
+- Phase 5: eligibility checks (questions, rules engine, results).

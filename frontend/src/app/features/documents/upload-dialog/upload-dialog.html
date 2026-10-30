@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>{{ 'documents.uploadTitle' | translate }}</h2>
+
+<form [formGroup]="form" (ngSubmit)="upload()" novalidate>
+  <mat-dialog-content class="fields">
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'documents.member' | translate }}</mat-label>
+      <mat-select formControlName="personId">
+        @for (member of data.members; track member.id) {
+          <mat-option [value]="member.id">{{ memberName(member) }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>{{ 'documents.type' | translate }}</mat-label>
+      <mat-select formControlName="documentTypeId">
+        @for (type of types(); track type.id) {
+          <mat-option [value]="type.id">{{ typeName(type, language.language()) }}</mat-option>
+        }
+      </mat-select>
+      @if (howToGet(); as tip) {
+        <mat-hint>{{ 'documents.howToGet' | translate: { tip } }}</mat-hint>
+      }
+      @if (form.controls.documentTypeId.invalid) {
+        <mat-error>{{ 'documents.typeRequired' | translate }}</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="file">
+      <!-- The real file input is hidden; the button opens it, and its label is announced. -->
+      <input #fileInput type="file" [accept]="accept" (change)="chooseFile(fileInput)" hidden />
+      <button mat-stroked-button type="button" (click)="fileInput.click()" [attr.aria-describedby]="'file-rules'">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">attach_file</mat-icon>
+        {{ (file() ? 'documents.changeFile' : 'documents.chooseFile') | translate }}
+      </button>
+      @if (file(); as chosen) {
+        <span class="file-name">{{ chosen.name }} · {{ formatFileSize(chosen.size) }}</span>
+      }
+    </div>
+    <p id="file-rules" class="rules">{{ 'documents.fileRules' | translate }}</p>
+    @if (fileProblem(); as problem) {
+      <p class="error" role="alert">{{ 'documents.errors.' + problem | translate }}</p>
+    }
+
+    @if (uploading()) {
+      <mat-progress-bar mode="indeterminate" [attr.aria-label]="'documents.uploading' | translate" />
+    }
+    @if (failed()) {
+      <p class="error" role="alert">{{ 'documents.errors.failed' | translate }}</p>
+    }
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-stroked-button type="button" mat-dialog-close>{{ 'common.cancel' | translate }}</button>
+    <button mat-flat-button type="submit" [disabled]="uploading()">
+      {{ (uploading() ? 'documents.uploading' : 'documents.upload') | translate }}
+    </button>
+  </mat-dialog-actions>
+</form>

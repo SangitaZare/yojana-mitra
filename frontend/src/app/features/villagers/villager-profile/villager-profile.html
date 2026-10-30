@@ -154,7 +154,7 @@
     </mat-tab>
 
     <mat-tab [label]="'profile.tabs.documents' | translate">
-      <section class="card"><p class="note">{{ 'profile.comingSoonTab' | translate: { phase: 4 } }}</p></section>
+      <app-household-documents [household]="family" />
     </mat-tab>
     <mat-tab [label]="'profile.tabs.applications' | translate">
       <section class="card"><p class="note">{{ 'profile.comingSoonTab' | translate: { phase: 6 } }}</p></section>

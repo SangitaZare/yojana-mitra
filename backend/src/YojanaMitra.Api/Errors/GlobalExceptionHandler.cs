@@ -38,6 +38,12 @@ public class GlobalExceptionHandler(IProblemDetailsService problemDetailsService
                 Title = "Not found",
                 Detail = notFound.Message,
             },
+            ConflictException conflict => new ProblemDetails
+            {
+                Status = StatusCodes.Status409Conflict,
+                Title = "Not possible right now",
+                Detail = conflict.Message,
+            },
             DbUpdateConcurrencyException => new ProblemDetails
             {
                 Status = StatusCodes.Status409Conflict,

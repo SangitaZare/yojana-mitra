@@ -3,6 +3,7 @@ import { expect, Page } from '@playwright/test';
 /** Dev users from the seeder (fictional people). */
 export const users = {
   kavita: '9000000001', // Admin, all villages
+  anil: '9000000002', // Supervisor, all villages
   sunita: '9000000003', // Sahayak, Shivapur
   rahul: '9000000004', // Sahayak, Pimpalgaon
 } as const;

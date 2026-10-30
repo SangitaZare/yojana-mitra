@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Mvc;
 using YojanaMitra.Api.Auth;
 using YojanaMitra.Api.Contracts.Households;
 using YojanaMitra.Application.Common.Models;
+using YojanaMitra.Application.Documents.Dtos;
+using YojanaMitra.Application.Documents.GetHouseholdDocuments;
 using YojanaMitra.Application.Households.AddMember;
 using YojanaMitra.Application.Households.DeleteHousehold;
 using YojanaMitra.Application.Households.Dtos;
@@ -38,6 +40,14 @@ public class HouseholdsController(ISender sender) : ControllerBase
     [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
     public async Task<ActionResult<HouseholdDetailDto>> Get(int id, CancellationToken cancellationToken) =>
         Ok(await sender.Send(new GetHouseholdQuery(id), cancellationToken));
+
+    /// <summary>Documents of all family members, newest first.</summary>
+    [HttpGet("{id:int}/documents")]
+    [HasPermission(PermissionCodes.VillagersView)]
+    [ProducesResponseType<IReadOnlyList<PersonDocumentDto>>(StatusCodes.Status200OK)]
+    [ProducesResponseType<ProblemDetails>(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<IReadOnlyList<PersonDocumentDto>>> GetDocuments(int id, CancellationToken cancellationToken) =>
+        Ok(await sender.Send(new GetHouseholdDocumentsQuery(id), cancellationToken));
 
     /// <summary>Register a family and its head. Consent is required.</summary>
     [HttpPost]

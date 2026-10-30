@@ -12,6 +12,9 @@ public class ApiFactory(string? connectionString = null, int authPermitLimit = 1
     public const string ImportUsername = "test-import";
     public const string ImportPassword = "test-import-password";
 
+    /// <summary>A fresh folder per factory for uploaded files, removed again in Dispose.</summary>
+    public string FilesRoot { get; } = Path.Combine(Path.GetTempPath(), "ym-test-files", Guid.NewGuid().ToString("N"));
+
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
@@ -23,5 +26,15 @@ public class ApiFactory(string? connectionString = null, int authPermitLimit = 1
         // High by default so normal tests never hit the limit; RateLimitTests lowers it.
         builder.UseSetting("RateLimiting:AuthPermitLimit", authPermitLimit.ToString());
         builder.UseSetting("RateLimiting:RefreshPermitLimit", refreshPermitLimit.ToString());
+        builder.UseSetting("FileStorage:RootPath", FilesRoot);
+    }
+
+    protected override void Dispose(bool disposing)
+    {
+        base.Dispose(disposing);
+        if (disposing && Directory.Exists(FilesRoot))
+        {
+            Directory.Delete(FilesRoot, recursive: true);
+        }
     }
 }
