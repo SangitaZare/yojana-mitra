@@ -152,6 +152,7 @@ test('Sunita: register a family (consent first, validation) and add a member', a
 });
 
 test('Rahul (Pimpalgaon) cannot see Shivapur families', async ({ page }) => {
+  test.skip(!laxmibaiUrl, "Run the whole villagers story: this test needs Laxmibai's page from the first test.");
   await signIn(page, users.rahul);
   await page.getByRole('link', { name: 'Villagers' }).click();
   await expect(page.getByRole('link', { name: 'Laxmibai Shinde' })).toHaveCount(0);
@@ -164,6 +165,7 @@ test('Rahul (Pimpalgaon) cannot see Shivapur families', async ({ page }) => {
 });
 
 test('Kavita (Admin) deletes the test family', async ({ page }) => {
+  test.skip(!newFamilyUrl, 'Run the whole villagers story: this test deletes the family registered earlier.');
   await signIn(page, users.kavita);
   await page.goto(newFamilyUrl);
   await expect(page.getByRole('heading', { level: 1 })).toContainText(familyHead);

@@ -12,6 +12,10 @@ const runId = Date.now().toString().slice(-6);
 const familyHead = `E2E Docs ${runId}`;
 let familyUrl = '';
 
+/** Anil and the later tests work on the family Sunita's test creates in the same run. */
+const needsSunitasFamily = () =>
+  test.skip(!familyUrl, 'Run the whole documents story: this test needs the family Sunita registers first.');
+
 /** A real 1×1 PNG, so the viewer can show it. */
 const png = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==',
@@ -81,6 +85,7 @@ test('Sunita: register a family and upload documents', async ({ page }) => {
 });
 
 test('Anil (Supervisor): verify one document, reject the other', async ({ page }) => {
+  needsSunitasFamily();
   await signIn(page, users.anil);
   await page.getByRole('link', { name: 'Verification queue' }).click();
   await expect(page.getByRole('heading', { name: 'Verification queue' })).toBeVisible();
@@ -112,6 +117,7 @@ test('Anil (Supervisor): verify one document, reject the other', async ({ page }
 });
 
 test('Sunita: sees the review and deletes the rejected upload', async ({ page }) => {
+  needsSunitasFamily();
   await signIn(page, users.sunita);
   await page.goto(familyUrl);
   await page.getByRole('tab', { name: 'Documents' }).click();
@@ -130,6 +136,7 @@ test('Sunita: sees the review and deletes the rejected upload', async ({ page })
 });
 
 test('Kavita (Admin) deletes the test family', async ({ page }) => {
+  needsSunitasFamily();
   await signIn(page, users.kavita);
   await page.goto(familyUrl);
   page.once('dialog', (dialog) => dialog.accept());

@@ -85,6 +85,10 @@ $env:E2E_SLOWMO = "2000"; npm run e2e:watch
 
 Test families are named `E2E …` and deleted at the end, so the sample data stays as it is.
 
+**Each story runs as a whole.** Later tests use what the first test created (a new family with a
+new name every run). Run alone with `-g`, they are **skipped** with a message, not failed:
+run the whole file instead, e.g. `npm run e2e:watch -- e2e/documents.spec.ts`.
+
 ---
 
 ## Backend unit tests (`backend/tests/YojanaMitra.UnitTests`)
