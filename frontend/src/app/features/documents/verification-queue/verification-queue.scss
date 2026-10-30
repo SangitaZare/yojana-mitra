@@ -1,0 +1,43 @@
+@use '../../villagers/villager-list/villager-list';
+
+.intro {
+  margin: -8px 0 16px;
+  color: var(--ym-muted);
+}
+
+td {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+
+.name-link {
+  min-height: auto;
+  padding: 0;
+}
+
+.meta {
+  display: block;
+  color: var(--ym-muted);
+  font-size: 0.8125rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-end;
+
+  button {
+    min-height: 40px;
+  }
+}
+
+.reject {
+  color: var(--ym-chip-bad-text);
+}
+
+.own {
+  color: var(--ym-muted);
+  font-size: 0.875rem;
+}

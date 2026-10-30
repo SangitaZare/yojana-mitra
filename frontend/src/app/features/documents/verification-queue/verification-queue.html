@@ -1,0 +1,96 @@
+<div class="header">
+  <h1>{{ 'verification.title' | translate }}</h1>
+</div>
+<p class="intro">{{ 'verification.intro' | translate }}</p>
+
+<section class="card filters">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="village">
+    <mat-label>{{ 'villagers.village' | translate }}</mat-label>
+    <mat-select [value]="query().villageId" (valueChange)="filterVillage($event)">
+      <mat-option [value]="null">{{ 'villagers.allVillages' | translate }}</mat-option>
+      @for (village of villages(); track village.id) {
+        <mat-option [value]="village.id">{{ language.language() === 'en' ? village.nameEn : village.nameMr }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+</section>
+
+<section class="card table-card">
+  @switch (state().status) {
+    @case ('loading') {
+      <mat-progress-bar mode="indeterminate" [attr.aria-label]="'common.loading' | translate" />
+    }
+    @case ('error') {
+      <div class="message" role="alert">
+        <p>{{ 'common.loadFailed' | translate }}</p>
+        <button mat-stroked-button type="button" (click)="retry()">{{ 'common.retry' | translate }}</button>
+      </div>
+    }
+  }
+
+  @if (state(); as current) {
+    @if (current.status === 'ready') {
+      @if (current.result.items.length === 0) {
+        <p class="message">{{ 'verification.empty' | translate }}</p>
+      } @else {
+        <div class="table-scroll">
+          <table mat-table [dataSource]="current.result.items">
+            <ng-container matColumnDef="document">
+              <th mat-header-cell *matHeaderCellDef>{{ 'documents.columns.document' | translate }}</th>
+              <td mat-cell *matCellDef="let item"><strong>{{ typeName(item) }}</strong></td>
+            </ng-container>
+            <ng-container matColumnDef="person">
+              <th mat-header-cell *matHeaderCellDef>{{ 'documents.columns.member' | translate }}</th>
+              <td mat-cell *matCellDef="let item">
+                <a class="name-link" [routerLink]="['/app/villagers', item.householdId]">{{ personName(item) }}</a>
+                <span class="meta">{{ item.yojanaPatraNo }}</span>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="village">
+              <th mat-header-cell *matHeaderCellDef>{{ 'villagers.columns.village' | translate }}</th>
+              <td mat-cell *matCellDef="let item">{{ villageName(item) }}</td>
+            </ng-container>
+            <ng-container matColumnDef="uploaded">
+              <th mat-header-cell *matHeaderCellDef>{{ 'documents.columns.uploaded' | translate }}</th>
+              <td mat-cell *matCellDef="let item">
+                {{ item.createdAtUtc | date: 'd MMM y, HH:mm' }}
+                <span class="meta">{{ item.uploadedByName }}</span>
+              </td>
+            </ng-container>
+            <ng-container matColumnDef="actions">
+              <th mat-header-cell *matHeaderCellDef><span class="visually-hidden">{{ 'documents.columns.actions' | translate }}</span></th>
+              <td mat-cell *matCellDef="let item">
+                <div class="actions">
+                <button mat-stroked-button type="button" (click)="view(item)">
+                  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">visibility</mat-icon>
+                  {{ 'documents.view' | translate }}
+                </button>
+                @if (item.uploadedByMe) {
+                  <span class="own">{{ 'verification.ownUpload' | translate }}</span>
+                } @else {
+                  <button mat-flat-button type="button" [disabled]="busyId() === item.id" (click)="verify(item)">
+                    {{ 'verification.verify' | translate }}
+                  </button>
+                  <button mat-stroked-button type="button" class="reject" [disabled]="busyId() === item.id" (click)="reject(item)">
+                    {{ 'verification.reject' | translate }}
+                  </button>
+                }
+                </div>
+              </td>
+            </ng-container>
+            <tr mat-header-row *matHeaderRowDef="columns"></tr>
+            <tr mat-row *matRowDef="let row; columns: columns"></tr>
+          </table>
+        </div>
+      }
+
+      <mat-paginator
+        [length]="current.result.totalCount"
+        [pageIndex]="current.result.page - 1"
+        [pageSize]="current.result.pageSize"
+        [pageSizeOptions]="[10, 20, 50]"
+        (page)="changePage($event)"
+      />
+    }
+  }
+</section>

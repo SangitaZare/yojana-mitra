@@ -21,6 +21,8 @@ public interface IApplicationDbContext
     DbSet<Person> People { get; }
     DbSet<ConsentRecord> ConsentRecords { get; }
     DbSet<Scheme> Schemes { get; }
+    DbSet<DocumentType> DocumentTypes { get; }
+    DbSet<PersonDocument> PersonDocuments { get; }
     DbSet<AuditLog> AuditLogs { get; }
 
     Task<int> SaveChangesAsync(CancellationToken cancellationToken = default);

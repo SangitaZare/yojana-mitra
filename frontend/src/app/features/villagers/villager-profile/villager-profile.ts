@@ -14,6 +14,7 @@ import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { catchError, filter, map, of, startWith, switchMap } from 'rxjs';
 import { Permissions } from '../../../core/auth/permissions';
 import { LanguageService } from '../../../core/i18n/language.service';
+import { HouseholdDocuments } from '../../documents/household-documents/household-documents';
 import { HasPermissionDirective } from '../../../shared/directives/has-permission.directive';
 import { AgePipe } from '../../../shared/pipes/age.pipe';
 import { MaskAadhaarPipe } from '../../../shared/pipes/mask-aadhaar.pipe';
@@ -44,6 +45,7 @@ type ProfileState =
     MaskAadhaarPipe,
     MaskMobilePipe,
     HasPermissionDirective,
+    HouseholdDocuments,
   ],
   templateUrl: './villager-profile.html',
   styleUrl: './villager-profile.scss',

@@ -255,6 +255,68 @@
       "Verbal": "Spoken (verbal)",
       "Signed": "Signed",
       "Thumb": "Thumb impression"
+    },
+    "documentStatus": {
+      "Uploaded": "Waiting for check",
+      "Verified": "Verified",
+      "Rejected": "Rejected"
     }
+  },
+  "documents": {
+    "title": "Documents",
+    "uploadButton": "Upload document",
+    "uploadTitle": "Upload a document",
+    "member": "Family member",
+    "type": "Document type",
+    "typeRequired": "Choose the document type.",
+    "howToGet": "How to get it: {{tip}}",
+    "chooseFile": "Choose file or take photo",
+    "changeFile": "Choose another file",
+    "fileRules": "PDF, JPG or PNG, up to 5 MB. Make sure the photo is sharp and the whole document is visible.",
+    "upload": "Upload",
+    "uploading": "Uploading…",
+    "uploaded": "Document uploaded. A supervisor will check it.",
+    "deleted": "Document deleted.",
+    "deleteConfirm": "Delete this document? This cannot be undone.",
+    "empty": "No documents yet. Upload Aadhaar, 7/12 extract, bank passbook and other papers here.",
+    "privacyNote": "Documents are private. Every view is recorded.",
+    "view": "View",
+    "delete": "Delete",
+    "download": "Download",
+    "close": "Close",
+    "rejectedBecause": "Reason: {{reason}}",
+    "kind": {
+      "pdf": "PDF",
+      "photo": "Photo"
+    },
+    "columns": {
+      "document": "Document",
+      "member": "Member",
+      "status": "Status",
+      "uploaded": "Uploaded",
+      "actions": "Actions"
+    },
+    "errors": {
+      "type": "Only PDF, JPG or PNG files can be uploaded.",
+      "size": "The file is larger than 5 MB. Take the photo again at a lower size.",
+      "empty": "This file is empty.",
+      "missing": "Choose a file to upload.",
+      "failed": "Could not upload. Check the connection and try again."
+    }
+  },
+  "verification": {
+    "title": "Verification queue",
+    "intro": "Documents uploaded by Sahayaks, oldest first. Open each one, then verify it or say what is wrong.",
+    "empty": "Nothing to check. All documents are reviewed.",
+    "verify": "Verify",
+    "reject": "Reject",
+    "verified": "Document verified.",
+    "rejected": "Document rejected. The Sahayak will see the reason.",
+    "ownUpload": "Your upload: someone else must check it.",
+    "alreadyReviewed": "Someone else already reviewed this document.",
+    "rejectTitle": "Reject: {{name}}",
+    "rejectHint": "Say clearly what is wrong, so the Sahayak can fix it.",
+    "reason": "Reason",
+    "reasonRequired": "Write a reason."
   }
 }

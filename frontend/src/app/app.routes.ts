@@ -58,8 +58,9 @@ export const routes: Routes = [
       {
         path: 'verification',
         canActivate: [permissionGuard],
-        data: { permissions: [P.ApplicationsVerify, P.DocumentsVerify], titleKey: 'menu.verification', phase: 6 },
-        loadComponent: placeholder,
+        data: { permissions: [P.DocumentsVerify] },
+        loadComponent: () =>
+          import('./features/documents/verification-queue/verification-queue').then((m) => m.VerificationQueuePage),
       },
       {
         path: 'reports',

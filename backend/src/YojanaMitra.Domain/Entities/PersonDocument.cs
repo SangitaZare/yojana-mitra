@@ -17,9 +17,12 @@ public class PersonDocument : IAuditable
     public DocumentStatus Status { get; set; } = DocumentStatus.Uploaded;
     public int UploadedByUserId { get; set; }
     public User UploadedByUser { get; set; } = null!;
+    /// <summary>Who verified or rejected the document, and when.</summary>
     public int? VerifiedByUserId { get; set; }
     public User? VerifiedByUser { get; set; }
     public DateTime? VerifiedAtUtc { get; set; }
+    /// <summary>Why it was rejected (e.g. "photo is blurred"), so the Sahayak knows what to fix.</summary>
+    public string? RejectionReason { get; set; }
     public DateTime CreatedAtUtc { get; set; }
     public DateTime? UpdatedAtUtc { get; set; }
 }
