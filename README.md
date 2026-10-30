@@ -88,9 +88,12 @@ npm start                                    # http://localhost:4200
 npm test -- --watch=false
 $env:E2E_PASSWORD = "<dev password>"          # end-to-end tests in a real Chrome
 npm run e2e                                  # headless; starts the API / Angular if not running
-npm run e2e:watch                            # visible and slowed down, to watch each step
+npm run e2e:watch                            # full-screen Chrome, slowed down, to watch each step
+npm run e2e:ui                               # Playwright UI: run one test, see every step before/after
+npm run e2e:step                             # one click at a time (Playwright Inspector)
 npx playwright show-report                   # HTML report (screenshots and traces of failures)
 ```
+Every test and what it proves: [docs/TEST_CASES.md](docs/TEST_CASES.md).
 In development the Angular dev server forwards `/api` and `/health` to the API on port 5186
 (`proxy.conf.json`), so the browser sees one origin and the refresh-token cookie works.
 Sign in with a dev user (mobile 9000000001 Admin, …02 Supervisor, …03 / …04 Sahayak) and the
