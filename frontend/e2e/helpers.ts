@@ -33,9 +33,10 @@ export function isoDate(days: number): string {
   return date.toISOString().slice(0, 10);
 }
 
-/** A short pause so a person watching can see the result of a step (only when slowed down). */
+/** A pause so a person watching can see the result of a step (only when slowed down). */
 export async function pause(page: Page): Promise<void> {
-  if (process.env['E2E_SLOWMO']) {
-    await page.waitForTimeout(1200);
+  const slowMo = Number(process.env['E2E_SLOWMO'] ?? 0);
+  if (slowMo > 0) {
+    await page.waitForTimeout(Math.max(1500, slowMo * 2));
   }
 }
