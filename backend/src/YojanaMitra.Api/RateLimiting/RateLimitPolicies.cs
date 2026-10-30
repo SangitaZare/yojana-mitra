@@ -9,6 +9,7 @@ namespace YojanaMitra.Api.RateLimiting;
 public static class RateLimitPolicies
 {
     public const string Auth = "auth";
+    public const string Refresh = "refresh";
 
     public static IServiceCollection AddAppRateLimiting(this IServiceCollection services, IConfiguration configuration)
     {
@@ -19,18 +20,25 @@ public static class RateLimitPolicies
             options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
             options.OnRejected = WriteTooManyRequestsAsync;
 
-            // Fixed window per client IP: slows down password guessing on login and refresh.
-            options.AddPolicy(Auth, httpContext =>
-            {
-                var settings = httpContext.RequestServices.GetRequiredService<IOptions<RateLimitingOptions>>().Value;
-                var clientIp = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
-                return RateLimitPartition.GetFixedWindowLimiter(clientIp, _ => new FixedWindowRateLimiterOptions
-                {
-                    PermitLimit = settings.AuthPermitLimit,
-                    Window = TimeSpan.FromSeconds(settings.AuthWindowSeconds),
-                    QueueLimit = 0,
-                });
-            });
+            // Fixed window per client IP: slows down password guessing on login and import.
+            options.AddPolicy(Auth, httpContext => FixedWindowPerIp(httpContext, settings => settings.AuthPermitLimit));
+
+            // Refresh cannot be used to guess passwords (it needs a 64-byte random token), but every
+            // page load calls it, and Sahayaks on one mobile network can share an IP. So a looser limit.
+            options.AddPolicy(Refresh, httpContext => FixedWindowPerIp(httpContext, settings => settings.RefreshPermitLimit));
+        });
+    }
+
+    private static RateLimitPartition<string> FixedWindowPerIp(
+        HttpContext httpContext, Func<RateLimitingOptions, int> permitLimit)
+    {
+        var settings = httpContext.RequestServices.GetRequiredService<IOptions<RateLimitingOptions>>().Value;
+        var clientIp = httpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+        return RateLimitPartition.GetFixedWindowLimiter(clientIp, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = permitLimit(settings),
+            Window = TimeSpan.FromSeconds(settings.AuthWindowSeconds),
+            QueueLimit = 0,
         });
     }
 
