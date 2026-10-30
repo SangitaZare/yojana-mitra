@@ -7,7 +7,7 @@ namespace YojanaMitra.IntegrationTests;
 /// Starts the API in the "Testing" environment, so Development-only things (user-secrets, the dev
 /// data seeder, Swagger) never run during tests. Test-only settings are supplied here.
 /// </summary>
-public class ApiFactory(string? connectionString = null, int authPermitLimit = 1000) : WebApplicationFactory<Program>
+public class ApiFactory(string? connectionString = null, int authPermitLimit = 1000, int refreshPermitLimit = 1000) : WebApplicationFactory<Program>
 {
     public const string ImportUsername = "test-import";
     public const string ImportPassword = "test-import-password";
@@ -22,5 +22,6 @@ public class ApiFactory(string? connectionString = null, int authPermitLimit = 1
         builder.UseSetting("ImportClient:Password", ImportPassword);
         // High by default so normal tests never hit the limit; RateLimitTests lowers it.
         builder.UseSetting("RateLimiting:AuthPermitLimit", authPermitLimit.ToString());
+        builder.UseSetting("RateLimiting:RefreshPermitLimit", refreshPermitLimit.ToString());
     }
 }

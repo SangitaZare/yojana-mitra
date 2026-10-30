@@ -72,7 +72,7 @@ copy `accessToken` → **Authorize** → paste → try `GET /api/auth/me`.
 | Access token lifetime | 15 minutes (`Jwt:AccessTokenMinutes`) |
 | Refresh token | 7 days, httpOnly cookie `ym_refresh`, rotated on every use |
 | Lockout | 5 wrong passwords → locked 15 minutes (`Auth`) |
-| Rate limit | 10 requests / minute / IP on login, refresh, import (`RateLimiting`) |
+| Rate limit | 10 requests / minute / IP on login and import; 60 on refresh (`RateLimiting`) |
 
 **Look at the data:**
 ```powershell
@@ -86,6 +86,10 @@ extension and connect to `.\SQLEXPRESS` with Windows authentication.
 npm install
 npm start                                    # http://localhost:4200
 npm test -- --watch=false
+$env:E2E_PASSWORD = "<dev password>"          # end-to-end tests in a real Chrome
+npm run e2e                                  # headless; starts the API / Angular if not running
+npm run e2e:watch                            # visible and slowed down, to watch each step
+npx playwright show-report                   # HTML report (screenshots and traces of failures)
 ```
 In development the Angular dev server forwards `/api` and `/health` to the API on port 5186
 (`proxy.conf.json`), so the browser sees one origin and the refresh-token cookie works.
