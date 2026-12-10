@@ -6,6 +6,72 @@ benefit arrives. Marathi first, also Hindi and English.
 
 Yojana Mitra guides, prepares and tracks. It does **not** submit applications to government portals.
 
+![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
+![Angular 22](https://img.shields.io/badge/Angular-22-DD0031)
+![SQL Server](https://img.shields.io/badge/SQL%20Server-EF%20Core-CC2927)
+![Languages](https://img.shields.io/badge/languages-Marathi%20%7C%20Hindi%20%7C%20English-orange)
+
+> **Status: in progress.** Sign-in, family registration, document upload and verification, and scheme import are built and tested.
+> Eligibility checks and application tracking are next (see [Roadmap](#roadmap-and-known-limits)).
+
+![Sign-in page in Marathi, with a language switch for English and Hindi](docs/screenshots/login-marathi.png)
+
+| A family's documents (Sahayak) | Verification queue (Supervisor) |
+|---|---|
+| ![A family profile with consent recorded and two uploaded documents waiting for a check](docs/screenshots/family-documents.png) | ![Supervisor's queue of uploaded documents with View, Verify and Reject buttons](docs/screenshots/verification-queue.png) |
+
+<sub>Screenshots use seeded demo data; the people are fictional. The Eligibility check, Applications and Reports menu items are placeholders for the planned features.</sub>
+
+## Problem it solves
+
+Many rural families miss government schemes they qualify for, because nobody has the time to match each family's details to each
+scheme's rules and to gather the right papers. A village helper (Sahayak) can do this, but on paper it is slow and easy to get wrong.
+Yojana Mitra gives the helper one place to register families, keep their documents, and (next) see which schemes fit, in the
+language the helper works in.
+
+## Features
+
+**Built**
+- **Sign-in and roles:** JWT access tokens (15 minutes) with rotating refresh tokens in an httpOnly cookie; Admin, Supervisor and
+  Sahayak roles; account lockout after 5 wrong passwords; rate limits on sign-in and import.
+- **Permission-driven menu:** the Angular menu is built from the signed-in user's permissions (`/api/auth/me`).
+- **Families:** register a household with its members, edit and delete them, and record each person's consent.
+- **Documents:** upload a document for a family member (type is checked from the file's first bytes, not its name), view it, and move
+  it through a verification queue (verify or reject).
+- **Scheme import:** a protected endpoint that loads schemes in bulk.
+- **Three languages:** Marathi, Hindi and English, switchable in the app.
+
+**Planned**
+- **Eligibility checks:** questions, a rules engine and results per family (the next phase).
+- **Application tracking:** follow each application until the benefit arrives.
+
+## Tech stack
+
+| Layer | Technology |
+|---|---|
+| **Backend** | ASP.NET Core Web API on .NET 10, Clean Architecture, CQRS with MediatR, FluentValidation, AutoMapper, Serilog |
+| **Data** | SQL Server with Entity Framework Core and migrations, `rowversion` concurrency tokens |
+| **Auth** | JWT bearer tokens, refresh-token rotation, ASP.NET Core Identity password hasher |
+| **Frontend** | Angular 22, TypeScript, translations in `frontend/public/i18n/` |
+| **Testing** | xUnit (unit and integration, LocalDB), Vitest (frontend), Playwright (end-to-end) |
+| **Local services** | Docker Compose: smtp4dev, optional SQL Server, optional Elasticsearch and Kibana |
+
+## Architecture
+
+```mermaid
+flowchart LR
+    UI["Angular 22 app<br/>(en / mr / hi)"] -- "HTTPS /api + JWT" --> API
+    subgraph Backend[".NET 10"]
+        API["YojanaMitra.Api<br/>controllers, auth, rate limits"] -- "MediatR commands and queries" --> APP["YojanaMitra.Application<br/>handlers, validators, DTOs"]
+        INF["YojanaMitra.Infrastructure<br/>EF Core, file storage, seeding"] --> APP
+        APP --> DOM["YojanaMitra.Domain<br/>entities, enums"]
+        INF --> DOM
+        API --> INF
+    end
+    INF --> DB[("SQL Server")]
+    INF --> FS[["Document files<br/>(outside wwwroot)"]]
+```
+
 ## Repository layout
 
 ```
@@ -13,16 +79,15 @@ yojana-mitra/
 ├── backend/                   .NET 10 solution (YojanaMitra.slnx, global.json)
 │   ├── src/
 │   │   ├── YojanaMitra.Domain/          entities, enums (no dependencies)
-│   │   ├── YojanaMitra.Application/     CQRS, DTOs, validators, eligibility engine
-│   │   ├── YojanaMitra.Infrastructure/  EF Core, Dapper, files, email, PDF/Excel/QR
-│   │   └── YojanaMitra.Api/             controllers, Minimal APIs, SignalR, Program.cs
+│   │   ├── YojanaMitra.Application/     CQRS handlers, DTOs, validators, scheme import
+│   │   ├── YojanaMitra.Infrastructure/  EF Core and migrations, file storage, dev data seeding
+│   │   └── YojanaMitra.Api/             controllers, auth, rate limiting, Program.cs
 │   └── tests/
 │       ├── YojanaMitra.UnitTests/
 │       └── YojanaMitra.IntegrationTests/
-├── frontend/                  Angular 22 app (+ e2e/ Playwright tests later)
-├── deploy/                    docker-compose.yml, Dockerfile, IIS and Azure notes
-├── docs/                      project brief, phase prompts, progress log, design
-└── .github/workflows/         CI/CD
+├── frontend/                  Angular 22 app (+ e2e/ Playwright tests)
+├── deploy/                    docker-compose.yml for local services, .env.example
+└── docs/                      progress log, screenshots
 ```
 
 ## Prerequisites
@@ -108,3 +173,45 @@ For the `sql` profile, copy `deploy/.env.example` to `deploy/.env` and set a pas
 
 Secrets never go in `appsettings.json` or git. Dev uses `dotnet user-secrets`; production uses
 environment variables / Azure App Service settings.
+
+## API overview
+
+Everything is under `/api`. Swagger UI (Development only) lists each endpoint with its request and response.
+
+| Group | Endpoints |
+|---|---|
+| **Auth** | `POST /api/auth/login`, `POST /api/auth/refresh`, `POST /api/auth/logout`, `GET /api/auth/me` (user and menu) |
+| **Households** | `GET`, `POST /api/households`; `GET`, `PUT`, `DELETE /api/households/{id}`; `POST /api/households/{id}/members`; `GET /api/households/{id}/documents` |
+| **People** | `PUT /api/people/{id}`, `POST /api/people/{id}/consent`, `POST /api/people/{id}/documents` (upload) |
+| **Documents** | `GET /api/document-types`; `GET /api/documents/{id}/file`; `DELETE /api/documents/{id}`; `GET /api/documents/queue`; `POST /api/documents/{id}/verify`, `POST /api/documents/{id}/reject` |
+| **Villages and permissions** | `GET /api/villages`, `GET /api/permissions` |
+| **Scheme import** | `POST /api/import/schemes` (HTTP Basic, a dedicated import client only) |
+
+## Tests
+
+| What | How | Size |
+|---|---|---|
+| **Backend unit tests** | `dotnet test` from `backend/` | 45 tests |
+| **Backend integration tests** | `dotnet test` from `backend/` (uses SQL Server LocalDB) | 47 tests |
+| **Frontend unit tests** | `npm test -- --watch=false` from `frontend/` | 59 tests |
+| **End-to-end** | `npm run e2e` from `frontend/` (needs `E2E_PASSWORD`, see above) | Playwright, real Chrome |
+
+## Design decisions
+
+- **Uploads are checked by content, not by name.** `FileSignatures` reads a file's first bytes (for example `%PDF-` or the JPEG
+  header) so a renamed `.exe` cannot pass as a PDF, and files are stored outside `wwwroot` so they are never served directly.
+- **The refresh token lives in an httpOnly cookie and rotates on every use**, so script code in the browser cannot read it and a
+  stolen token stops working after one refresh. The Angular dev server proxies `/api`, so the cookie works on a single origin.
+- **Every command goes through MediatR with a validation behavior**, so handlers only see valid input and every endpoint
+  returns the same error shape.
+- **Consent is recorded per person**, and the scheme import is its own locked-down client (HTTP Basic, separate policy and
+  rate limit) rather than a normal user account.
+
+## Roadmap and known limits
+
+- **Eligibility checks** (questions, rules engine, results) are the next phase. Today the database has the entities for them, but
+  no endpoints or screens.
+- **Application tracking** is not built yet.
+- **No CI workflow yet.** Tests run locally; the integration tests need SQL Server LocalDB, which is Windows-only.
+- **Not deployed.** There is no live demo; it runs locally with SQL Express or the Docker `sql` profile.
+- It guides and tracks. It does not submit applications to government portals, and it is not an official government service.
