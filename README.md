@@ -199,11 +199,10 @@ Everything is under `/api`. Swagger UI (Development only) lists each endpoint wi
 ## Design decisions
 
 - **Uploads are checked by content, not by name.** `FileSignatures` reads a file's first bytes (for example `%PDF-` or the JPEG
-  header) so a renamed `.exe` cannot pass as a PDF, and files are stored outside `wwwroot` so they are never served directly.
-- **The refresh token lives in an httpOnly cookie and rotates on every use**, so script code in the browser cannot read it and a
-  stolen token stops working after one refresh. The Angular dev server proxies `/api`, so the cookie works on a single origin.
-- **Every command goes through MediatR with a validation behavior**, so handlers only see valid input and every endpoint
-  returns the same error shape.
+  header) so a renamed `.exe` cannot pass as a PDF, and files are stored outside `wwwroot`, so they can only be fetched through the API.
+- **The refresh token lives in an httpOnly cookie and rotates on every use**, so script code in the browser cannot read it and each
+  refresh token is single-use. The Angular dev server proxies `/api`, so the cookie works on a single origin.
+- **Every command goes through MediatR with a validation behavior**, so handlers only ever see valid input.
 - **Consent is recorded per person**, and the scheme import is its own locked-down client (HTTP Basic, separate policy and
   rate limit) rather than a normal user account.
 
