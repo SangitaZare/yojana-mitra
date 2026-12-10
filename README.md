@@ -214,6 +214,9 @@ CI (GitHub Actions) runs the backend unit and integration tests on Windows, wher
 - **Eligibility checks** (questions, rules engine, results) are the next phase. Today the database has the entities for them, but
   no endpoints or screens.
 - **Application tracking** is not built yet.
-- **No CI workflow yet.** Tests run locally; the integration tests need SQL Server LocalDB, which is Windows-only.
 - **Not deployed.** There is no live demo; it runs locally with SQL Express or the Docker `sql` profile.
 - It guides and tracks. It does not submit applications to government portals, and it is not an official government service.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Third-party dependencies keep their own licenses (for example MediatR and AutoMapper, see above).
