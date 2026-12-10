@@ -6,6 +6,7 @@ benefit arrives. Marathi first, also Hindi and English.
 
 Yojana Mitra guides, prepares and tracks. It does **not** submit applications to government portals.
 
+[![CI](https://github.com/SangitaZare/yojana-mitra/actions/workflows/ci.yml/badge.svg)](https://github.com/SangitaZare/yojana-mitra/actions/workflows/ci.yml)
 ![.NET 10](https://img.shields.io/badge/.NET-10-512BD4)
 ![Angular 22](https://img.shields.io/badge/Angular-22-DD0031)
 ![SQL Server](https://img.shields.io/badge/SQL%20Server-EF%20Core-CC2927)
@@ -195,6 +196,8 @@ Everything is under `/api`. Swagger UI (Development only) lists each endpoint wi
 | **Backend integration tests** | `dotnet test` from `backend/` (uses SQL Server LocalDB) | 47 tests |
 | **Frontend unit tests** | `npm test -- --watch=false` from `frontend/` | 59 tests |
 | **End-to-end** | `npm run e2e` from `frontend/` (needs `E2E_PASSWORD`, see above) | Playwright, real Chrome |
+
+CI (GitHub Actions) runs the backend unit and integration tests on Windows, where SQL Server LocalDB is available, and the frontend tests and production build on Ubuntu. The Playwright end-to-end tests are not run in CI.
 
 ## Design decisions
 
